@@ -35,6 +35,9 @@ class Program
             case "3":
                 TaskManager.DeleteTask();
                 goto Menu;
+            case "4":
+                Timer.StartTimerForTask();
+                
         }
     }
 }

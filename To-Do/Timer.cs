@@ -1,20 +1,23 @@
 namespace To_Do;
 
-public class Timer
+public class Timer : TaskManager
 {
     bool IsRunning { get; set; }
     DateTime StartTime { get; set; }
-    DateTime ElapsedTime { get; set; }
+    TimeSpan ElapsedTime { get; set; }
     
-    void StartTimer()
+    public void StartTimerForTask()
     {
+        StartTime = DateTime.Now;
+    }
+    
+    void GetElapsedTime()
+    {
+        ElapsedTime = StartTime - DateTime.Now;
     }
 
     void StopTimer()
     {
-    }
-
-    void GetElapsedTime()
-    {
+        
     }
 }

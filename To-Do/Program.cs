@@ -17,6 +17,8 @@ class Program
         Console.WriteLine("1.Add a task");
         Console.WriteLine("2.View tasks");
         Console.WriteLine("3.Delete a task");
+        Console.WriteLine("4.Start timer for the task");
+        Console.WriteLine("5.Stop timer for the task");
         
         for (int i = 0; i < 50; i++) { Console.Write("*"); }
         Console.WriteLine("");
@@ -36,8 +38,11 @@ class Program
                 TaskManager.DeleteTask();
                 goto Menu;
             case "4":
-                Timer.StartTimerForTask();
-                
+                TaskManager.StartTimer();
+                goto Menu;
+            case "5":
+                TaskManager.StopTimer();
+                goto Menu;
         }
     }
 }

@@ -46,12 +46,5 @@ public class TaskManager
     void UpdateTask()
     {
     }
-
-    void GetAllTasks()
-    {
-    }
-
-    void GetTaskById()
-    {
-    }
+    
 }

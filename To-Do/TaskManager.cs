@@ -1,79 +1,98 @@
 namespace To_Do;
 
-public class TaskManager
+public class TaskManager //UI related class
 {
-    private static List<Task> tasks = new List<Task>();
-    public static void AddTask()
+    private TaskRepository _taskRepository;
+
+    public TaskManager(TaskRepository taskRepository)
     {
-        Console.WriteLine("Please write task's details below:");
-        Console.WriteLine("Title:");
-        string title = Console.ReadLine();
-        Console.WriteLine("Description:");
-        string description = Console.ReadLine();
-        Console.WriteLine("Deadline: (in format: DD.MM.YYYY), \"!\" for today's date");
-        string deadline = Console.ReadLine();
+        _taskRepository = taskRepository;
+    }
+
+    public void AddTask()
+    {
+        var title = InputReader.ReadTitle();
+        var description = InputReader.ReadDescription();
+        var deadline = InputReader.ReadDeadline();
+        
         if (deadline == "!") { deadline = DateTime.Now.ToString("dd.MM.yyyy"); }
         
-        Task task = new Task(title, description, deadline);
-
-        tasks.Add(task);
+        var task = new Task(title, description, deadline);
+        _taskRepository.AddTask(task);
+        
         Console.WriteLine("Task added successfully");
     }
 
-    public static void DisplayTasks()
+    public void DisplayTasks()
     {
-        if (tasks.Count == 0) { Console.WriteLine("No tasks were found"); return; }
+        var tasks = _taskRepository.GetTasks();
+        if (tasks.Count == 0)
+        {
+            Console.WriteLine("No tasks were found");
+            Program.ShowMenu();
+        }
 
         Console.WriteLine("Here are all the tasks:");
-        for (int i = 0; i < tasks.Count; i++) 
+        for (var i = 0; i < tasks.Count; i++) 
         {
-            Console.WriteLine($"{i+1}. Title: {tasks[i].Title}; Description: {tasks[i].Description}; Deadline: {tasks[i].Deadline}");
+            Console.WriteLine($"{i+1}. Title: {tasks[i].Title}; Description: {tasks[i].Description}; Deadline: {tasks[i].Deadline}; IsCompleted: {tasks[i].IsCompleted}");
         }
     }
 
-    private static void MenuShortener()
+    public void DeleteTask()
     {
-        if (tasks.Count == 0) { Console.WriteLine("No tasks were found"); return; }
         DisplayTasks();
-        Console.WriteLine($"Choose what task would like to interact with and write it's number:");
-        Console.WriteLine("Write 0 to return to the console");
+        var choice = InputReader.ReadTaskChoice();
+        if (choice == 0) return;
+        
+        var tasks = _taskRepository.GetTasks();
+        _taskRepository.RemoveTask(tasks[choice-1]);
+        Console.WriteLine("Task deleted successfully");
     }
 
-    public static void DeleteTask()
+    public void StartTimer()
     {
-        if (tasks.Count == 0) { Console.WriteLine("No tasks were found"); return; }
         DisplayTasks();
-        Console.WriteLine($"Choose what task would like to interact with and write it's number:");
-        Console.WriteLine("Write 0 to return to the console");
-        
-        int choice = Convert.ToInt32((Console.ReadLine()));
+        var choice = InputReader.ReadTaskChoice();
         if (choice == 0) { return; }
-        tasks.Remove(tasks[choice-1]);
-    }
+        
+        var tasks = _taskRepository.GetTasks();
+        var selectedTask = tasks[choice-1];
+        selectedTask.StartTimer();
 
-    public static void StartTimer()
-    {
-        if (tasks.Count == 0) { Console.WriteLine("No tasks were found"); return; }
-        DisplayTasks();
-        Console.WriteLine($"Choose what task would like to interact with and write it's number:");
-        Console.WriteLine("Write 0 to return to the console");
-        
-        int choice = Convert.ToInt32((Console.ReadLine()));
-        if (choice == 0) { return; }
-        Task selectedTask = tasks[choice-1];
-        selectedTask.StartTimer1();
+        if (selectedTask.StartTimer())
+        {
+            Console.WriteLine("Timer started successfully");
+        }
+        else Console.WriteLine("Timer is already running");
     }
     
-    public static void StopTimer()
+    public void StopTimer()
     {
-        if (tasks.Count == 0) { Console.WriteLine("No tasks were found"); return; }
         DisplayTasks();
-        Console.WriteLine($"Choose what task would like to interact with and write it's number:");
-        Console.WriteLine("Write 0 to return to the console");
-        
-        int choice = Convert.ToInt32((Console.ReadLine()));
+        var choice = InputReader.ReadTaskChoice();
         if (choice == 0) { return; }
-        Task selectedTask = tasks[choice-1];
-        selectedTask.StopTimer1();
+        
+        var tasks = _taskRepository.GetTasks();
+        var selectedTask = tasks[choice-1];
+        selectedTask.StopTimer();
+        
+        if (!selectedTask.StopTimer())
+        {
+            Console.WriteLine($"Timer stopped successfully. Elapsed time on that task is: {(int)selectedTask.TaskTimer.ElapsedTime.TotalHours}h {selectedTask.TaskTimer.ElapsedTime.Minutes}m {selectedTask.TaskTimer.ElapsedTime.Seconds}s");
+        } // I am not sure is it worth moving all the UI from Timer class if we get that long expressions
+        else Console.WriteLine("Timer ain't running");
+    }
+
+    public void MarkAsCompleted()
+    {
+        DisplayTasks();
+        var choice = InputReader.ReadTaskChoice();
+        if (choice == 0) { return; }
+        
+        var tasks = _taskRepository.GetTasks();
+        var selectedTask = tasks[choice-1];
+        selectedTask.IsCompleted = true;
+        Console.WriteLine("Task marked as completed successfully");
     }
 }

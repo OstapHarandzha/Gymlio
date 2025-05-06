@@ -9,24 +9,20 @@ public class Task
     public bool IsCompleted { get; set; } = false;
     public Timer TaskTimer { get; set; } = new Timer();
 
-    public Task(string _title, string _description, string _deadline)
+    public Task(string title, string description, string deadline)
     {
-        Title = _title;
-        Description = _description;
-        Deadline = _deadline;
+        Title = title;
+        Description = description;
+        Deadline = deadline;
     }
 
-    public void StartTimer1()
+    public bool StartTimer()
     {
-        TaskTimer.StartTimerForTask();
+        return TaskTimer.StartTimerForTask();
     }
 
-    public void StopTimer1()
+    public bool StopTimer()
     {
-        TaskTimer.StopTimerForTask();
-    }
-
-    void MarkAsCompleted()
-    {
+        return TaskTimer.StopTimerForTask();
     }
 }

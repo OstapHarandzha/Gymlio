@@ -25,6 +25,7 @@ class Program
             Console.WriteLine("4.Start timer for the task");
             Console.WriteLine("5.Stop timer for the task");
             Console.WriteLine("6.Mark a task as completed");
+            Console.WriteLine("0.End the program");
 
             for (int i = 0; i < 50; i++) { Console.Write("*"); }
             Console.WriteLine("");

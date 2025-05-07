@@ -15,14 +15,4 @@ public class Task
         Description = description;
         Deadline = deadline;
     }
-
-    public bool StartTimer()
-    {
-        return TaskTimer.StartTimerForTask();
-    }
-
-    public bool StopTimer()
-    {
-        return TaskTimer.StopTimerForTask();
-    }
 }

@@ -11,9 +11,12 @@ public class TaskManager //UI related class
 
     public void AddTask()
     {
-        var title = InputReader.ReadTitle();
-        var description = InputReader.ReadDescription();
-        var deadline = InputReader.ReadDeadline();
+        Console.WriteLine("Title:");
+        var title = InputReader.ReadStringInput();
+        Console.WriteLine("Description:");
+        var description = InputReader.ReadStringInput();
+        Console.WriteLine("Deadline in format dd.mm.yyyy: (! for today's date)");
+        var deadline = InputReader.ReadStringInput();
         
         if (deadline == "!") { deadline = DateTime.Now.ToString("dd.MM.yyyy"); }
         
@@ -42,25 +45,43 @@ public class TaskManager //UI related class
     public void DeleteTask()
     {
         DisplayTasks();
-        var choice = InputReader.ReadTaskChoice();
-        if (choice == 0) return;
-        
+        Console.WriteLine("Choose the task number (or 0 to return): ");
+        var choice = InputReader.ReadIntInput();
         var tasks = _taskRepository.GetTasks();
-        _taskRepository.RemoveTask(tasks[choice-1]);
+        
+        if (choice == 0)
+        {
+            return;
+        }
+        if (choice < 0 || choice > tasks.Count)
+        {
+            Console.WriteLine("Invalid task number");
+        }
+        
+        _taskRepository.RemoveTask(tasks[(int)(choice-1)]);
         Console.WriteLine("Task deleted successfully");
     }
 
     public void StartTimer()
     {
         DisplayTasks();
-        var choice = InputReader.ReadTaskChoice();
-        if (choice == 0) { return; }
-        
+        Console.WriteLine("Choose the task number (or 0 to return): ");
+        var choice = InputReader.ReadIntInput();
         var tasks = _taskRepository.GetTasks();
-        var selectedTask = tasks[choice-1];
-        selectedTask.StartTimer();
+        
+        if (choice == 0)
+        {
+            return;
+        }
+        if (choice < 0 || choice > tasks.Count)
+        {
+            Console.WriteLine("Invalid task number");
+        }
+        
+        var selectedTask = tasks[(int)(choice-1)];
+        selectedTask.TaskTimer.StartTimerForTask();
 
-        if (selectedTask.StartTimer())
+        if (selectedTask.TaskTimer.StartTimerForTask())
         {
             Console.WriteLine("Timer started successfully");
         }
@@ -70,28 +91,46 @@ public class TaskManager //UI related class
     public void StopTimer()
     {
         DisplayTasks();
-        var choice = InputReader.ReadTaskChoice();
-        if (choice == 0) { return; }
-        
+        Console.WriteLine("Choose the task number (or 0 to return): ");
+        var choice = InputReader.ReadIntInput();
         var tasks = _taskRepository.GetTasks();
-        var selectedTask = tasks[choice-1];
-        selectedTask.StopTimer();
         
-        if (!selectedTask.StopTimer())
+        if (choice == 0)
         {
-            Console.WriteLine($"Timer stopped successfully. Elapsed time on that task is: {(int)selectedTask.TaskTimer.ElapsedTime.TotalHours}h {selectedTask.TaskTimer.ElapsedTime.Minutes}m {selectedTask.TaskTimer.ElapsedTime.Seconds}s");
-        } // I am not sure is it worth moving all the UI from Timer class if we get that long expressions
+            return;
+        }
+        if (choice < 0 || choice > tasks.Count)
+        {
+            Console.WriteLine("Invalid task number");
+        }
+        
+        var selectedTask = tasks[(int)(choice-1)];
+        selectedTask.TaskTimer.StopTimerForTask();
+        
+        if (!selectedTask.TaskTimer.StopTimerForTask())
+        {
+            Console.WriteLine(selectedTask.TaskTimer.ToString());
+        }
         else Console.WriteLine("Timer ain't running");
     }
 
     public void MarkAsCompleted()
     {
         DisplayTasks();
-        var choice = InputReader.ReadTaskChoice();
-        if (choice == 0) { return; }
-        
+        Console.WriteLine("Choose the task number (or 0 to return): ");
+        var choice = InputReader.ReadIntInput();
         var tasks = _taskRepository.GetTasks();
-        var selectedTask = tasks[choice-1];
+        
+        if (choice == 0)
+        {
+            return;
+        }
+        if (choice < 0 || choice > tasks.Count)
+        {
+            Console.WriteLine("Invalid task number");
+        }
+
+        var selectedTask = tasks[(int)(choice-1)];
         selectedTask.IsCompleted = true;
         Console.WriteLine("Task marked as completed successfully");
     }

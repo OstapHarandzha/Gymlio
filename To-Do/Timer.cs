@@ -25,4 +25,9 @@ public class Timer
         }
         return IsRunning;
     }
+
+    public override string ToString()
+    {
+        return $"{(int)ElapsedTime.TotalHours}h {ElapsedTime.Minutes}m {ElapsedTime.Seconds}s";
+    }
 }

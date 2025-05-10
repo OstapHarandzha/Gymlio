@@ -7,7 +7,7 @@ public class Task
     public string Description { get; set; }
     public string Deadline { get; set; }
     public bool IsCompleted { get; set; } = false;
-    public Timer TaskTimer { get; set; } = new Timer();
+    public int TimerId { get; set; }
 
     public Task(string title, string description, string deadline)
     {

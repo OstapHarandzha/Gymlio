@@ -1,6 +1,6 @@
 namespace To_Do;
 
-public class InputReader
+public static class InputReader
 {
     public static string? ReadStringInput()
     {
@@ -18,7 +18,7 @@ public class InputReader
         }
     }
     
-    public static int? ReadIntInput()
+    public static int ReadIntInput()
     {
         while (true)
         {
@@ -27,9 +27,9 @@ public class InputReader
         
             if (string.IsNullOrWhiteSpace(input))
             {
-                Console.WriteLine("Input is empty. Please enter a number:"); //are uses of WriteLine like that allowed outside of UI class? They are pretty reusable I guess
+                Console.WriteLine("Input is empty. Please enter a number:");
                 continue;
-            }
+            }   
 
             if (int.TryParse(input, out var intResult))
             {
@@ -37,7 +37,6 @@ public class InputReader
             }
 
             Console.WriteLine("Please enter a valid number:");
-            continue; // in this case I am told that 'continue' is redundant, but should I leave it here to maintain better readability?
         }
     } 
 }

@@ -1,20 +1,20 @@
 namespace To_Do;
 
-public class TaskRepository
+public static class TaskRepository
 {
-    private List<Task> _tasks = new List<Task>();
+    private static List<Task> _tasks = new List<Task>();
 
-    public void AddTask(Task task)
+    public static void AddTask(Task task)
     {
         _tasks.Add(task);
     }
 
-    public void RemoveTask(Task task)
+    public static void RemoveTask(Task task)
     {
         _tasks.Remove(task);
     }
 
-    public List<Task> GetTasks()
+    public static List<Task> GetTasks()
     {
         return _tasks;
     }

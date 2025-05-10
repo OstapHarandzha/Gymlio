@@ -6,24 +6,26 @@ public class Timer
     DateTime StartTime { get; set; }
     public TimeSpan ElapsedTime { get; set; } = TimeSpan.Zero;
     
-    public bool StartTimerForTask()
+    public bool StartTimer()
     {
-        if (!IsRunning)
+        if (IsRunning)
         {
-            StartTime = DateTime.Now;
-            IsRunning = true;
+            return false;
         }
-        return IsRunning;
+        StartTime = DateTime.Now;
+        IsRunning = true;
+        return true;
     }
 
-    public bool StopTimerForTask()
+    public bool StopTimer()
     {
         if (IsRunning)
         {
             ElapsedTime += DateTime.Now - StartTime;
             IsRunning = false;
+            return true;
         }
-        return IsRunning;
+        return false;
     }
 
     public override string ToString()

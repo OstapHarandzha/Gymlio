@@ -1,14 +1,10 @@
-using System;
-using System.ComponentModel.Design;
-
 namespace To_Do;
 
 class Program
 {
     public static void ShowMenu()
     {
-        TaskRepository taskRepository = new TaskRepository();
-        TaskManager taskManager = new TaskManager(taskRepository);
+        UIHandler ui = new UIHandler();
         
         string? choice;
         do
@@ -35,22 +31,22 @@ class Program
             switch (choice)
             {
                 case "1":
-                    taskManager.AddTask();
+                    ui.AddTask();
                     break;
                 case "2":
-                    taskManager.DisplayTasks();
+                    ui.DisplayTasks();
                     break;
                 case "3":
-                    taskManager.DeleteTask();
+                    ui.DeleteTask();
                     break;
                 case "4":
-                    taskManager.StartTimer();
+                    ui.StartTimer();
                     break;
                 case "5":
-                    taskManager.StopTimer();
+                    ui.StopTimer();
                     break;
                 case "6":
-                    taskManager.MarkAsCompleted();
+                    ui.MarkTaskAsCompleted();
                     break;
             }
         } while (choice != "0");

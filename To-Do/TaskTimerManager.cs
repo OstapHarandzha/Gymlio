@@ -35,7 +35,7 @@ public class TaskTimerManager
 
     public static string GetTimerStatus(int timerId)
     {
-        if (_taskTimers.TryGetValue(timerId+2, out var timer))
+        if (_taskTimers.TryGetValue(timerId, out var timer))
         {
             return timer.ToString();
         }

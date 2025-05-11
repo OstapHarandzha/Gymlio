@@ -35,11 +35,11 @@ public class TaskTimerManager
 
     public static string GetTimerStatus(int timerId)
     {
-        if (_taskTimers.TryGetValue(timerId, out var timer))
+        if (_taskTimers.TryGetValue(timerId+2, out var timer))
         {
             return timer.ToString();
         }
-        return "Timer not found";
+        throw new TimerOperationException("Timer not found");
     }
 
     public void RemoveTimer(int timerId)

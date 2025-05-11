@@ -4,7 +4,7 @@ class Program
 {
     public static void ShowMenu()
     {
-        UIHandler ui = new UIHandler();
+        UiHandler ui = new UiHandler();
         
         string? choice;
         do

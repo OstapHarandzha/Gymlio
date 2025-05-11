@@ -1,13 +1,11 @@
-using System;
-
 namespace To_Do;
 
-public class UIHandler
+public class UiHandler
 {
     private TaskManager _taskManager;
     private TaskTimerManager _timerManager;
     
-    public UIHandler()
+    public UiHandler()
     {
         _taskManager = new TaskManager();
         _timerManager = new TaskTimerManager();
@@ -62,20 +60,35 @@ public class UIHandler
             Console.WriteLine("No tasks found");
             return;
         }
+
         for (int i = 0; i < tasks.Count; i++)
         {
-            var task = tasks[i];
-            Console.WriteLine($"{i + 1}. {task.Title} - {task.Description} (Deadline: {task.Deadline})");
-            if (task.IsCompleted)
+            try
             {
-                Console.WriteLine("   Status: Completed");
+                var task = tasks[i];
+                Console.WriteLine($"{i + 1}. {task.Title} - {task.Description} (Deadline: {task.Deadline})");
+                if (task.IsCompleted)
+                {
+                    Console.WriteLine("   Status: Completed");
+                }
+                else
+                {
+                    Console.WriteLine("   Status: In Progress");
+                }
+
+                Console.WriteLine($"   Time spent: {TaskTimerManager.GetTimerStatus(task.TimerId)}");
             }
-            else
+            catch (TimerOperationException e)
             {
-                Console.WriteLine("   Status: In Progress");
+                Console.WriteLine(e.Message);
             }
-            Console.WriteLine($"   Time spent: {TaskTimerManager.GetTimerStatus(task.TimerId)}");
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+
         }
+        
     }
     
     public void MarkTaskAsCompleted()
@@ -158,7 +171,6 @@ public class UIHandler
             if (_timerManager.StopTimer(selectedTask.TimerId))
             {
                 Console.WriteLine("Timer stopped successfully");
-                Console.WriteLine(TaskTimerManager.GetTimerStatus(selectedTask.TimerId));
             }
             else 
             {

@@ -66,17 +66,11 @@ public class UiHandler
             try
             {
                 var task = tasks[i];
-                Console.WriteLine($"{i + 1}. {task.Title} - {task.Description} (Deadline: {task.Deadline})");
-                if (task.IsCompleted)
-                {
-                    Console.WriteLine("   Status: Completed");
-                }
-                else
-                {
-                    Console.WriteLine("   Status: In Progress");
-                }
+                Console.WriteLine($"{i + 1}. {task.Title} (Up to: {task.Deadline})");
+                Console.WriteLine("Description: " + task.Description);
+                Console.WriteLine("Status: " + (task.IsCompleted ? "Completed" : "Is not completed"));
 
-                Console.WriteLine($"   Time spent: {TaskTimerManager.GetTimerStatus(task.TimerId)}");
+                Console.WriteLine($"Time spent: {TaskTimerManager.GetTimerStatus(task.TimerId)}");
             }
             catch (TimerOperationException e)
             {

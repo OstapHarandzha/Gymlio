@@ -1,6 +1,13 @@
 namespace To_Do;
 
-public class TimerOperationException(string message) : Exception
+public class TimerOperationException(string message, int timerId) : Exception
 {
-    public string Message { get; } = message;
+    public DateTime ErrorTimeStamp { get; } = DateTime.Now;
+
+    public override string ToString()
+    {
+        return $"Timer Error: {message}\n" +
+               $"Timer ID: {timerId}\n" +
+               $"Time: {ErrorTimeStamp}\n";
+    }
 }

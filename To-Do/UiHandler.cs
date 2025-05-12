@@ -80,7 +80,7 @@ public class UiHandler
             }
             catch (TimerOperationException e)
             {
-                Console.WriteLine(e.Message);
+                Console.WriteLine(e.ToString());
             }
             catch (Exception e)
             {

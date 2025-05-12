@@ -39,7 +39,7 @@ public class TaskTimerManager
         {
             return timer.ToString();
         }
-        throw new TimerOperationException("Timer not found");
+        throw new TimerOperationException("Timer was not found", timerId);
     }
 
     public void RemoveTimer(int timerId)

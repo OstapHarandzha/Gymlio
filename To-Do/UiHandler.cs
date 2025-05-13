@@ -4,11 +4,13 @@ public class UiHandler
 {
     private TaskManager _taskManager;
     private TaskTimerManager _timerManager;
+    private FileManager _fileManager;
     
     public UiHandler()
     {
         _taskManager = new TaskManager();
         _timerManager = new TaskTimerManager();
+        _fileManager = new FileManager();
     }
     
     public void AddTask()
@@ -31,12 +33,12 @@ public class UiHandler
     {
         while (true)
         {
-            DisplayTasks();
+            if (!DisplayTasks()) return;
             Console.WriteLine("Choose the task number to delete (or 0 to return): ");
             var choice = InputReader.ReadIntInput();
             var tasks = TaskRepository.GetTasks();
             
-            if (choice == 0)
+            if (choice == 0 || tasks.Count == 0)
             {
                 return;
             }
@@ -52,13 +54,13 @@ public class UiHandler
         }
     }
 
-    public void DisplayTasks()
+    public bool DisplayTasks()
     {
         var tasks = TaskRepository.GetTasks();
         if (tasks.Count == 0)
         {
             Console.WriteLine("No tasks found");
-            return;
+            return false;
         }
 
         for (int i = 0; i < tasks.Count; i++)
@@ -66,11 +68,7 @@ public class UiHandler
             try
             {
                 var task = tasks[i];
-                Console.WriteLine($"{i + 1}. {task.Title} (Up to: {task.Deadline})");
-                Console.WriteLine("Description: " + task.Description);
-                Console.WriteLine("Status: " + (task.IsCompleted ? "Completed" : "Is not completed"));
-
-                Console.WriteLine($"Time spent: {TaskTimerManager.GetTimerStatus(task.TimerId)}");
+                Console.WriteLine($"{i + 1}. {task.ToString()}");
             }
             catch (TimerOperationException e)
             {
@@ -82,6 +80,7 @@ public class UiHandler
             }
 
         }
+        return true;
         
     }
     
@@ -89,12 +88,12 @@ public class UiHandler
     {
         while (true)
         {
-            DisplayTasks();
+            if (!DisplayTasks()) return;
             Console.WriteLine("Choose the task number (or 0 to return): ");
             var choice = InputReader.ReadIntInput();
             var tasks = TaskRepository.GetTasks();
             
-            if (choice == 0)
+            if (choice == 0 || tasks.Count == 0)
             {
                 return;
             }
@@ -114,12 +113,12 @@ public class UiHandler
     {
         while (true)
         {
-            DisplayTasks();
+            if (!DisplayTasks()) return;
             Console.WriteLine("Choose the task number (or 0 to return): ");
             var choice = InputReader.ReadIntInput();
             var tasks = TaskRepository.GetTasks();
             
-            if (choice == 0)
+            if (choice == 0 || tasks.Count == 0)
             {
                 return;
             }
@@ -130,14 +129,7 @@ public class UiHandler
             }
             
             var selectedTask = tasks[choice-1];
-            if (_timerManager.StartTimer(selectedTask.TimerId))
-            {
-                Console.WriteLine("Timer started successfully");
-            }
-            else 
-            {
-                Console.WriteLine("Timer is already running");
-            }
+            Console.WriteLine(_timerManager.StartTimer(selectedTask.TimerId) ? "Timer started successfully" : "Timer is already running");
             break;
         }
     }
@@ -146,12 +138,12 @@ public class UiHandler
     {
         while (true)
         {
-            DisplayTasks();
+            if (!DisplayTasks()) return;
             Console.WriteLine("Choose the task number (or 0 to return): ");
             var choice = InputReader.ReadIntInput();
             var tasks = TaskRepository.GetTasks();
             
-            if (choice == 0)
+            if (choice == 0 || tasks.Count == 0)
             {
                 return;
             }
@@ -162,28 +154,40 @@ public class UiHandler
             }
             
             var selectedTask = tasks[choice-1];
-            if (_timerManager.StopTimer(selectedTask.TimerId))
+            Console.WriteLine(_timerManager.StopTimer(selectedTask.TimerId) ? "Timer stopped successfully" : "Timer ain't running");
+            break;
+        }
+    }
+
+    public void SaveTask()
+    {
+        while (true)
+        {
+            if (!DisplayTasks()) return;
+            Console.WriteLine("Choose the task number (or 0 to return):");
+            var taskChoice = InputReader.ReadIntInput();
+            if (taskChoice == 0) return;
+            Console.WriteLine("Choose the file location (or 0 to return):");
+            var filePath = InputReader.ReadStringInput();
+            if (filePath == "0") return;
+            var tasks = TaskRepository.GetTasks();
+            
+            if (tasks.Count == 0)
             {
-                Console.WriteLine("Timer stopped successfully");
+                return;
             }
-            else 
+            if (taskChoice < 0 || taskChoice > tasks.Count)
             {
-                Console.WriteLine("Timer ain't running");
+                Console.WriteLine("Invalid task number");
+                continue;
             }
+            
+            var selectedTask = tasks[taskChoice-1];
+            _fileManager.AppendTask(filePath, selectedTask.ToString());
+            Console.WriteLine("Task saved successfully");
             break;
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
 
 

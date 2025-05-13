@@ -2,7 +2,7 @@ namespace To_Do;
 
 public static class InputReader
 {
-    public static string? ReadStringInput()
+    public static string ReadStringInput()
     {
         while (true)
         {

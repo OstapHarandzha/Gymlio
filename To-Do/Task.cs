@@ -15,4 +15,14 @@ public class Task
         Description = description;
         Deadline = deadline;
     }
+
+    public override string ToString()
+    {
+        var taskString = $"{Title} (Up to: {Deadline})\n" +
+                         $"Description: {Description}\n" +
+                         $"Status: {(IsCompleted ? "Completed" : "Is not completed")}\n" + 
+                         $"Time spent: {TaskTimerManager.GetTimerStatus(TimerId)}\n" +
+                         $"*************************************************************\n";
+        return taskString;
+    }
 }

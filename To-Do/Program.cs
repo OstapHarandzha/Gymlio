@@ -21,6 +21,7 @@ class Program
             Console.WriteLine("4.Start timer for the task");
             Console.WriteLine("5.Stop timer for the task");
             Console.WriteLine("6.Mark a task as completed");
+            Console.WriteLine("7.Save task to file");
             Console.WriteLine("0.End the program");
 
             for (int i = 0; i < 50; i++) { Console.Write("*"); }
@@ -47,6 +48,9 @@ class Program
                     break;
                 case "6":
                     ui.MarkTaskAsCompleted();
+                    break;
+                case "7":
+                    ui.SaveTask();
                     break;
             }
         } while (choice != "0");

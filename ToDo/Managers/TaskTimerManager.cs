@@ -8,11 +8,11 @@ namespace ToDo.Managers;
 public class TaskTimerManager
 {
     private static Dictionary<int, MainEntities_Timer> _taskTimers = new Dictionary<int, MainEntities_Timer>();
-    public static int TimerId = TaskRepository.TaskId;
+    private static int _timerId = TaskRepository.TaskId;
 
     public static MainEntities_Timer CreateTimer()
     {
-        var timerId = TimerId++;
+        var timerId = _timerId++;
         _taskTimers[timerId] = new MainEntities_Timer();
         return _taskTimers[timerId];
     }

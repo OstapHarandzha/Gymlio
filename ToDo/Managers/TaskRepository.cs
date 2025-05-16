@@ -2,12 +2,19 @@ using ToDo.Managers;
 
 namespace ToDo.MainEntities;
 
-public static class TaskRepository
+public class TaskRepository
 {
-    private static Dictionary<int, Task> _tasks = new Dictionary<int, Task>();
-    public static int TaskId = 1;
+    private JsonManager _jsonManager;
 
-    public static int AddTask(Task task)
+    public TaskRepository(JsonManager jsonManager)
+    {
+        _jsonManager = jsonManager;
+    }
+
+    private Dictionary<int, Task> _tasks = new();
+    public int TaskId = 1;
+
+    public int AddTask(Task task)
     {
         var taskId = TaskId++;
         task.Id = taskId;
@@ -15,17 +22,17 @@ public static class TaskRepository
         return taskId;
     }
 
-    public static void RemoveTask(Task task)
+    public void RemoveTask(Task task)
     {
         _tasks.Remove(task.Id);
     }
 
-    public static Dictionary<int, Task> GetTasks()
+    public Dictionary<int, Task> GetTasks()
     {
         return _tasks;
     }
     
-    public static void SortTasks()
+    public void SortTasks()
     {
         //After I read tasks from file second time during program they get into TaskRepository in the opposite order to their Id order
         //I couldn't find other way to resolve this

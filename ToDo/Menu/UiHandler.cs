@@ -8,19 +8,29 @@ namespace ToDo.Menu;
 
 public class UiHandler
 {
-    private readonly TaskManager _taskManager = new();
-    private readonly TaskTimerManager _timerManager = new();
+    private readonly InputReader _inputReader = new();
+    private readonly TaskRepository _taskRepository;
+    private readonly TaskManager _taskManager;
+    private readonly TaskTimerManager _taskTimerManager;
+
+    public UiHandler()
+    {
+        var jsonManager = new JsonManager();
+        _taskRepository = new TaskRepository(jsonManager);
+        _taskTimerManager = new TaskTimerManager(_taskRepository);
+        _taskManager = new TaskManager(jsonManager, _taskRepository, _taskTimerManager);
+    }
 
     public void AddTask()
     {
         Console.WriteLine("Title:");
-        var title = InputReader.ReadStringInput();
+        var title = _inputReader.ReadStringInput();
         
         Console.WriteLine("Description:");
-        var description = InputReader.ReadStringInput();
+        var description = _inputReader.ReadStringInput();
         
         Console.WriteLine("Deadline in format dd.mm.yyyy: (! for today's date)");
-        var deadline = InputReader.ReadStringInput();
+        var deadline = _inputReader.ReadStringInput();
         if (deadline == "!") { deadline = DateTime.Now.ToString("dd.MM.yyyy"); }
         
         _taskManager.AddTask(title, description, deadline);
@@ -32,8 +42,9 @@ public class UiHandler
         while (true)
         {
             if (!DisplayTasks()) return;
+            var tasks = _taskRepository.GetTasks();
             Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = InputReader.ReadTaskIdInput();
+            var choice = _inputReader.ReadTaskIdInput(tasks);
             if (choice == 0) return;
             
             _taskManager.DeleteTask(choice);
@@ -44,7 +55,7 @@ public class UiHandler
 
     public bool DisplayTasks()
     {
-        var tasks = TaskRepository.GetTasks();
+        var tasks = _taskRepository.GetTasks();
         if (tasks.Count == 0)
         {
             Console.WriteLine("No tasks found");
@@ -77,8 +88,9 @@ public class UiHandler
         while (true)
         {
             if (!DisplayTasks()) return;
+            var tasks = _taskRepository.GetTasks();
             Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = InputReader.ReadTaskIdInput();
+            var choice = _inputReader.ReadTaskIdInput(tasks);
             if (choice == 0) return;
             
             _taskManager.MarkTaskAsCompleted(choice);
@@ -92,14 +104,14 @@ public class UiHandler
         while (true)
         {
             if (!DisplayTasks()) return;
-            var tasks = TaskRepository.GetTasks();
+            var tasks = _taskRepository.GetTasks();
             Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = InputReader.ReadTaskIdInput();
+            var choice = _inputReader.ReadTaskIdInput(tasks);
             if (choice == 0) return;
             
             var selectedTask = tasks[choice];
 
-            Console.WriteLine(_timerManager.StartTimer(selectedTask.Id) ? "Timer started successfully" : "Timer is already running");
+            Console.WriteLine(_taskTimerManager.StartTimer(selectedTask.Id) ? "Timer started successfully" : "Timer is already running");
             break;
         }
     }
@@ -109,14 +121,14 @@ public class UiHandler
         while (true)
         {
             if (!DisplayTasks()) return;
-            var tasks = TaskRepository.GetTasks();
+            var tasks = _taskRepository.GetTasks();
             Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = InputReader.ReadTaskIdInput();
+            var choice = _inputReader.ReadTaskIdInput(tasks);
             if (choice == 0) return;
             
             var selectedTask = tasks[choice];
             
-            Console.WriteLine(_timerManager.StopTimer(selectedTask.Id) ? "Timer stopped successfully" : "Timer ain't running");
+            Console.WriteLine(_taskTimerManager.StopTimer(selectedTask.Id) ? "Timer stopped successfully" : "Timer ain't running");
             break;
         }
     }
@@ -127,7 +139,7 @@ public class UiHandler
         {
             if (!DisplayTasks()) return;
             Console.WriteLine("Choose the file location (or 0 to return):");
-            var filePath = InputReader.ReadPathInput();
+            var filePath = _inputReader.ReadStringInput();
             if (filePath == "0") return;
 
             _taskManager.SaveTasks(filePath);
@@ -139,7 +151,7 @@ public class UiHandler
     public void LoadTasks()
     {
         Console.WriteLine("Choose the file location (or 0 to return):");
-        var filePath = InputReader.ReadPathInput();
+        var filePath = _inputReader.ReadPathInput();
         if (filePath == "0") return;
         
         _taskManager.LoadTasks(filePath);

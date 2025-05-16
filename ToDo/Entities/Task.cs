@@ -36,7 +36,7 @@ public class Task
                          $"{Title} (Up to: {Deadline})\n" +
                          $"Description: {Description}\n" +
                          $"Status: {(IsCompleted ? "Completed" : "Is not completed")}\n" + 
-                         $"Time spent: {TaskTimerManager.GetTimerStatus(Id)}\n" +
+                         $"Time spent: {TimeSpent}\n" +
                          $"*************************************************************\n";
         return taskString;
     }

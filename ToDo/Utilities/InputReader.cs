@@ -1,11 +1,12 @@
 using ToDo.MainEntities;
+using Task = ToDo.MainEntities.Task;
 using TaskRepository = ToDo.MainEntities.TaskRepository;
 
 namespace ToDo.Utilities;
 
-public static class InputReader
+public class InputReader
 {
-    public static string ReadStringInput()
+    public string ReadStringInput()
     {
         while (true)
         {
@@ -21,7 +22,7 @@ public static class InputReader
         }
     }
     
-    public static int ReadIntInput()
+    public int ReadIntInput()
     {
         while (true)
         {
@@ -43,15 +44,15 @@ public static class InputReader
         }
     }
 
-    public static string ReadPathInput()
+    public string ReadPathInput()
     {
         while (true)
         {
             string path = ReadStringInput();
             if (path == "0") return "0";
-            if (!path.Contains("."))
+            if (!File.Exists(path))
             {
-                Console.WriteLine("Please enter a valid path with extension:");
+                Console.WriteLine("Please enter a valid path:");
                 continue;
             }
             if (path.Length > 20)
@@ -63,11 +64,10 @@ public static class InputReader
         }
     }
 
-    public static int ReadTaskIdInput()
+    public int ReadTaskIdInput(Dictionary<int, Task> tasks)
     {
         while (true)
         {
-            var tasks = TaskRepository.GetTasks();
             int choice = ReadIntInput();
             if (choice == 0) return 0; 
             if (choice < 0 || !tasks.ContainsKey(choice))

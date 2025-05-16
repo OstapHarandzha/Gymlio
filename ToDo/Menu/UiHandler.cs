@@ -14,13 +14,13 @@ public class UiHandler
     public void AddTask()
     {
         Console.WriteLine("Title:");
-        var title = InputValidator.ReadStringInput();
+        var title = InputReader.ReadStringInput();
         
         Console.WriteLine("Description:");
-        var description = InputValidator.ReadStringInput();
+        var description = InputReader.ReadStringInput();
         
         Console.WriteLine("Deadline in format dd.mm.yyyy: (! for today's date)");
-        var deadline = InputValidator.ReadStringInput();
+        var deadline = InputReader.ReadStringInput();
         if (deadline == "!") { deadline = DateTime.Now.ToString("dd.MM.yyyy"); }
         
         _taskManager.AddTask(title, description, deadline);
@@ -33,7 +33,7 @@ public class UiHandler
         {
             if (!DisplayTasks()) return;
             Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = InputValidator.ReadTaskIdInput();
+            var choice = InputReader.ReadTaskIdInput();
             if (choice == 0) return;
             
             _taskManager.DeleteTask(choice);
@@ -78,7 +78,7 @@ public class UiHandler
         {
             if (!DisplayTasks()) return;
             Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = InputValidator.ReadTaskIdInput();
+            var choice = InputReader.ReadTaskIdInput();
             if (choice == 0) return;
             
             _taskManager.MarkTaskAsCompleted(choice);
@@ -94,7 +94,7 @@ public class UiHandler
             if (!DisplayTasks()) return;
             var tasks = TaskRepository.GetTasks();
             Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = InputValidator.ReadTaskIdInput();
+            var choice = InputReader.ReadTaskIdInput();
             if (choice == 0) return;
             
             var selectedTask = tasks[choice];
@@ -111,7 +111,7 @@ public class UiHandler
             if (!DisplayTasks()) return;
             var tasks = TaskRepository.GetTasks();
             Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = InputValidator.ReadTaskIdInput();
+            var choice = InputReader.ReadTaskIdInput();
             if (choice == 0) return;
             
             var selectedTask = tasks[choice];
@@ -127,7 +127,7 @@ public class UiHandler
         {
             if (!DisplayTasks()) return;
             Console.WriteLine("Choose the file location (or 0 to return):");
-            var filePath = InputValidator.ReadPathInput();
+            var filePath = InputReader.ReadPathInput();
             if (filePath == "0") return;
 
             _taskManager.SaveTasks(filePath);
@@ -139,7 +139,7 @@ public class UiHandler
     public void LoadTasks()
     {
         Console.WriteLine("Choose the file location (or 0 to return):");
-        var filePath = InputValidator.ReadPathInput();
+        var filePath = InputReader.ReadPathInput();
         if (filePath == "0") return;
         
         _taskManager.LoadTasks(filePath);

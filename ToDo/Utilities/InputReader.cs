@@ -2,7 +2,7 @@ using TaskRepository = To_Do.MainEntities.TaskRepository;
 
 namespace To_Do.Utilities;
 
-public static class InputValidator
+public static class InputReader
 {
     public static string ReadStringInput()
     {

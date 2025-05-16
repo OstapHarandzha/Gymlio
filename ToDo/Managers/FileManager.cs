@@ -1,4 +1,4 @@
-namespace To_Do.Managers;
+namespace ToDo.Managers;
 
 public class FileManager ()
 {

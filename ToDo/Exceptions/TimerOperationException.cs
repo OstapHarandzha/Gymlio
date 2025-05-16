@@ -1,4 +1,4 @@
-namespace To_Do.Exceptions;
+namespace ToDo.Exceptions;
 
 public class TimerOperationException(string message, int timerId) : Exception
 {

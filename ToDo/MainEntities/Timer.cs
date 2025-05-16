@@ -1,4 +1,4 @@
-namespace To_Do.MainEntities;
+namespace ToDo.MainEntities;
 
 public class Timer
 {

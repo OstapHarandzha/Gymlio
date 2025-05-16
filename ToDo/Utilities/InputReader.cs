@@ -1,6 +1,7 @@
-using TaskRepository = To_Do.MainEntities.TaskRepository;
+using ToDo.MainEntities;
+using TaskRepository = ToDo.MainEntities.TaskRepository;
 
-namespace To_Do.Utilities;
+namespace ToDo.Utilities;
 
 public static class InputReader
 {

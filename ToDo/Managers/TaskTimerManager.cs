@@ -1,18 +1,19 @@
-using To_Do.Exceptions;
-using To_Do.MainEntities;
-using Timer = To_Do.MainEntities.Timer;
+using ToDo.Exceptions;
+using ToDo.MainEntities;
+using MainEntities_Timer = ToDo.MainEntities.Timer;
+using Timer = ToDo.MainEntities.Timer;
 
-namespace To_Do.Managers;
+namespace ToDo.Managers;
 
 public class TaskTimerManager
 {
-    private static Dictionary<int, Timer> _taskTimers = new Dictionary<int, Timer>();
+    private static Dictionary<int, MainEntities_Timer> _taskTimers = new Dictionary<int, MainEntities_Timer>();
     public static int TimerId = TaskRepository.TaskId;
 
-    public static Timer CreateTimer()
+    public static MainEntities_Timer CreateTimer()
     {
         var timerId = TimerId++;
-        _taskTimers[timerId] = new Timer();
+        _taskTimers[timerId] = new MainEntities_Timer();
         return _taskTimers[timerId];
     }
     

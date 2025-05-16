@@ -1,7 +1,8 @@
-using To_Do.MainEntities;
-using Task = To_Do.MainEntities.Task;
+using ToDo.MainEntities;
+using MainEntities_Task = ToDo.MainEntities.Task;
+using Task = ToDo.MainEntities.Task;
 
-namespace To_Do.Managers;
+namespace ToDo.Managers;
 
 public class TaskManager
 {
@@ -10,7 +11,7 @@ public class TaskManager
     
     public void AddTask(string title, string description, string deadline)
     {
-        var task = new Task(title, description, deadline);
+        var task = new MainEntities_Task(title, description, deadline);
         TaskTimerManager.CreateTimer();
         task.Id = TaskRepository.AddTask(task);
     }
@@ -31,7 +32,7 @@ public class TaskManager
 
     public void LoadTask(string title, string description, string deadline, bool isCompleted, TimeSpan timeSpent)
     {
-        var task = new Task(title, description, deadline, isCompleted, timeSpent);
+        var task = new MainEntities_Task(title, description, deadline, isCompleted, timeSpent);
         var timer = TaskTimerManager.CreateTimer();
         timer.ElapsedTime = timeSpent;
         task.Id = TaskRepository.AddTask(task);
@@ -49,7 +50,7 @@ public class TaskManager
         var oldTasks = TaskRepository.GetTasks();
         
         var tasksJson = _fileManager.ReadFile(filePath);
-        var newTasks = _jsonManager.DeserializeObject<List<Task>>(tasksJson);
+        var newTasks = _jsonManager.DeserializeObject<List<MainEntities_Task>>(tasksJson);
         
         if (oldTasks.Count != 0)
         {

@@ -1,6 +1,6 @@
-using To_Do.Managers;
+using ToDo.Managers;
 
-namespace To_Do.MainEntities;
+namespace ToDo.MainEntities;
 
 public static class TaskRepository
 {

@@ -1,4 +1,4 @@
-namespace To_Do.Menu;
+namespace ToDo.Menu;
 
 class Program
 {

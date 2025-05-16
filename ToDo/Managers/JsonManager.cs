@@ -1,8 +1,8 @@
 using System.Text.Json;
-using To_Do.MainEntities;
+using ToDo.MainEntities;
 using Microsoft.VisualBasic.CompilerServices;
 
-namespace To_Do.Managers;
+namespace ToDo.Managers;
 
 public class JsonManager
 {

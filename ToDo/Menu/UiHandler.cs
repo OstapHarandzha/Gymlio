@@ -1,10 +1,10 @@
-using To_Do.Exceptions;
-using To_Do.MainEntities;
-using To_Do.Managers;
-using To_Do.Utilities;
-using Task = To_Do.MainEntities.Task;
+using ToDo.Exceptions;
+using ToDo.MainEntities;
+using ToDo.Managers;
+using ToDo.Utilities;
+using Task = ToDo.MainEntities.Task;
 
-namespace To_Do.Menu;
+namespace ToDo.Menu;
 
 public class UiHandler
 {

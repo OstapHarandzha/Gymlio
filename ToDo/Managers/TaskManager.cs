@@ -49,8 +49,7 @@ public class TaskManager
     public void SaveTasks(string filePath)
     {
         var tasks = _taskRepository.GetTasks();
-        var tasksJson = _jsonManager.Serialize(tasks.Values);
-        File.AppendAllText(filePath, tasksJson + Environment.NewLine);
+        _jsonManager.Serialize(filePath, tasks.Values);
     }
 
     public void LoadTasks(string filePath)
@@ -58,7 +57,7 @@ public class TaskManager
         var oldTasks = _taskRepository.GetTasks();
         
         var tasksJson = File.ReadAllText(filePath);
-        var newTasks = _jsonManager.Deserialize<List<MainEntities_Task>>(tasksJson);
+        var newTasks = _jsonManager.Deserialize<List<Task>>(tasksJson);
         
         if (oldTasks.Count != 0)
         {

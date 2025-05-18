@@ -34,8 +34,10 @@ public class TaskRepository
     
     public void SortTasks()
     {
-        //After I read tasks from file second time during program they get into TaskRepository in the opposite order to their Id order
-        //I couldn't find other way to resolve this
+        //Unfortunately changing jsonManager didn't resolve order problem
+        //I guess the problem occurs because of the way I store tasks - in dictionary which is unordered
+        //And using foreach loop results in unpredictable order of items unless sorted
+        
         _tasks = _tasks.OrderBy(x => x.Key).ToDictionary(x => x.Key, x => x.Value);
     }
 }

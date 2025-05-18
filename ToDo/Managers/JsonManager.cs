@@ -6,10 +6,10 @@ namespace ToDo.Managers;
 
 public class JsonManager
 {
-    public string Serialize(object objectToSerialize)
+    public void Serialize<T>(string filePath, T objectToSerialize)
     {
         var json = JsonSerializer.Serialize(objectToSerialize);
-        return json;
+        File.AppendAllText(filePath, json + Environment.NewLine);
     }
 
     public T? Deserialize<T>(string json)

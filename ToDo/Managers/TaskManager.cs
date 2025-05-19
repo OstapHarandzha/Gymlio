@@ -1,6 +1,5 @@
-using ToDo.MainEntities;
-using MainEntities_Task = ToDo.MainEntities.Task;
-using Task = ToDo.MainEntities.Task;
+using MainEntities_Task = ToDo.Entities.Task;
+using Task = ToDo.Entities.Task;
 
 namespace ToDo.Managers;
 

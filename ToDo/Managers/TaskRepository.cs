@@ -1,6 +1,6 @@
-using ToDo.Managers;
+using Task = ToDo.Entities.Task;
 
-namespace ToDo.MainEntities;
+namespace ToDo.Managers;
 
 public class TaskRepository
 {
@@ -12,7 +12,7 @@ public class TaskRepository
     }
 
     private Dictionary<int, Task> _tasks = new();
-    public int TaskId = 1;
+    public int TaskId { get; private set; } = 1;
 
     public int AddTask(Task task)
     {

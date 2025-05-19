@@ -1,8 +1,7 @@
 using ToDo.Exceptions;
-using ToDo.MainEntities;
 using ToDo.Managers;
 using ToDo.Utilities;
-using Task = ToDo.MainEntities.Task;
+using Task = ToDo.Entities.Task;
 
 namespace ToDo.Menu;
 

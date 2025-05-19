@@ -1,8 +1,6 @@
 using System.Text.Json.Serialization;
-using Microsoft.VisualBasic;
-using ToDo.Managers;
 
-namespace ToDo.MainEntities;
+namespace ToDo.Entities;
 
 public class Task
 {

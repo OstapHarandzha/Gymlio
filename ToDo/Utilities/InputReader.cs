@@ -1,6 +1,5 @@
-using ToDo.MainEntities;
-using Task = ToDo.MainEntities.Task;
-using TaskRepository = ToDo.MainEntities.TaskRepository;
+using Task = ToDo.Entities.Task;
+using TaskRepository = ToDo.Managers.TaskRepository;
 
 namespace ToDo.Utilities;
 

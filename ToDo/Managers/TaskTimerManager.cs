@@ -1,6 +1,5 @@
 using ToDo.Exceptions;
-using ToDo.MainEntities;
-using Timer = ToDo.MainEntities.Timer;
+using Timer = ToDo.Services.Timer;
 
 namespace ToDo.Managers;
 

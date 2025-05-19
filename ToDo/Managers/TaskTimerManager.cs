@@ -24,7 +24,10 @@ public class TaskTimerManager
     
     public void RemoveTimer(int timerId)
     {
-        _taskTimers.Remove(timerId);
+        if (!_taskTimers.Remove(timerId))
+        {
+            throw new TimerOperationException("Timer was not found", timerId);
+        }
     }
 
     public bool StartTimer(int timerId)

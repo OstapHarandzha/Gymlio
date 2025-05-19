@@ -20,7 +20,7 @@ public class TaskManager
     {
         var task = new MainEntities_Task(title, description, deadline);
         _taskTimerManager.CreateTimer();
-        task.Id = _taskRepository.AddTask(task);
+        _taskRepository.AddTask(task);
     }
 
     public void DeleteTask(int choice)
@@ -42,7 +42,7 @@ public class TaskManager
         var task = new MainEntities_Task(title, description, deadline, isCompleted, timeSpent);
         var timer = _taskTimerManager.CreateTimer();
         timer.ElapsedTime = timeSpent;
-        task.Id = _taskRepository.AddTask(task);
+        _taskRepository.AddTask(task);
     }
 
     public void SaveTasks(string filePath)
@@ -55,8 +55,7 @@ public class TaskManager
     {
         var oldTasks = _taskRepository.GetTasks();
         
-        var tasksJson = File.ReadAllText(filePath);
-        var newTasks = _jsonManager.Deserialize<List<Task>>(tasksJson);
+        var newTasks = _jsonManager.Deserialize<List<Task>>(filePath);
         
         if (oldTasks.Count != 0)
         {

@@ -8,11 +8,12 @@ public class JsonManager
     public void Serialize<T>(string filePath, T objectToSerialize)
     {
         var json = JsonSerializer.Serialize(objectToSerialize);
-        File.AppendAllText(filePath, json + Environment.NewLine);
+        File.WriteAllText(filePath, json);
     }
 
-    public T? Deserialize<T>(string json)
+    public T? Deserialize<T>(string filePath)
     {
-        return JsonSerializer.Deserialize<T>(json);
+        var jsonToDeserialize = File.ReadAllText(filePath);
+        return JsonSerializer.Deserialize<T>(jsonToDeserialize);
     }
 }

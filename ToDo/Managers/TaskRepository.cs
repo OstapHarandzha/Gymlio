@@ -14,12 +14,11 @@ public class TaskRepository
     private Dictionary<int, Task> _tasks = new();
     public int TaskId { get; private set; } = 1;
 
-    public int AddTask(Task task)
+    public void AddTask(Task task)
     {
         var taskId = TaskId++;
         task.Id = taskId;
         _tasks.Add(taskId, task);
-        return taskId;
     }
 
     public void RemoveTask(Task task)

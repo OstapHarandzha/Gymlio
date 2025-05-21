@@ -60,8 +60,6 @@ public class TaskManager
         {
             AddTask(task.Title, task.Description, task.Deadline, task.IsCompleted, task.TimeSpent);
         }
-        
-        _taskRepository.SortTasks();
     }
     
     public bool StartTimer(int taskId)

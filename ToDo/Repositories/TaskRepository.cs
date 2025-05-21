@@ -24,9 +24,4 @@ public class TaskRepository
     {
         return _tasks;
     }
-    
-    public void SortTasks()
-    {
-        _tasks = _tasks.OrderBy(x => x.Key).ToDictionary(x => x.Key, x => x.Value);
-    }
 }

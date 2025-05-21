@@ -14,10 +14,12 @@ public class UiHandler
 
     public UiHandler()
     {
-        var jsonManager = new JsonManager();
+        var logger = new Logger();
+        var jsonManager = new JsonManager(logger);
         _taskRepository = new TaskRepository();
         var timerRepository = new TimerRepository();
         _taskManager = new TaskManager(jsonManager, _taskRepository, timerRepository);
+        
     }
 
     public void AddTask()

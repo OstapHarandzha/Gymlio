@@ -1,9 +1,17 @@
 using System.Text.Json;
+using ToDo.Utilities;
 
 namespace ToDo.Managers;
 
 public class JsonManager
 {
+    private readonly Logger _logger;
+    
+    public JsonManager(Logger logger)
+    {
+        _logger = logger;
+    }
+
     public void Serialize<T>(string filePath, T objectToSerialize)
     {
         var json = JsonSerializer.Serialize(objectToSerialize);
@@ -19,7 +27,7 @@ public class JsonManager
         }
         catch (Exception e)
         {
-            Console.WriteLine(e);
+            _logger.Log(e);
             throw;
         }
     }

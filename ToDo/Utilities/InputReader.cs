@@ -1,5 +1,4 @@
 using Task = ToDo.Entities.Task;
-using TaskRepository = ToDo.Managers.TaskRepository;
 
 namespace ToDo.Utilities;
 
@@ -40,26 +39,6 @@ public class InputReader
             }
 
             Console.WriteLine("Please enter a valid number:");
-        }
-    }
-
-    public string ReadPathInput()
-    {
-        while (true)
-        {
-            string path = ReadStringInput();
-            if (path == "0") return "0";
-            if (!File.Exists(path))
-            {
-                Console.WriteLine("Please enter a valid path:");
-                continue;
-            }
-            if (path.Length > 20)
-            {
-                Console.WriteLine("Path is too long. Please, try again.");
-                continue;
-            }
-            return path;
         }
     }
 

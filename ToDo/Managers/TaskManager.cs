@@ -1,4 +1,4 @@
-using MainEntities_Task = ToDo.Entities.Task;
+using ToDo.Repositories;
 using Task = ToDo.Entities.Task;
 
 namespace ToDo.Managers;
@@ -7,26 +7,35 @@ public class TaskManager
 {
     private readonly JsonManager _jsonManager;
     private readonly TaskRepository _taskRepository;
-    private readonly TaskTimerManager _taskTimerManager;
+    private readonly TimerRepository _timerRepository;
+    private const string FilePath = "Tasks.json";
 
-    public TaskManager(JsonManager jsonManager, TaskRepository taskRepository, TaskTimerManager taskTimerManager)
+    public TaskManager(JsonManager jsonManager, TaskRepository taskRepository, TimerRepository timerRepository)
     {
         _jsonManager = jsonManager;
         _taskRepository = taskRepository;
-        _taskTimerManager = taskTimerManager;
+        _timerRepository = timerRepository;
     }
 
     public void AddTask(string title, string description, string deadline)
     {
-        var task = new MainEntities_Task(title, description, deadline);
-        _taskTimerManager.CreateTimer();
-        _taskRepository.AddTask(task);
+        var task = new Task(title, description, deadline);
+        var taskId = _taskRepository.AddTask(task);
+        _timerRepository.CreateTimer(taskId);
+    }
+    
+    private void AddTask(string title, string description, string deadline, bool isCompleted, TimeSpan timeSpent)
+    {
+        var task = new Task(title, description, deadline, isCompleted, timeSpent);
+        var taskId = _taskRepository.AddTask(task);
+        var timer = _timerRepository.CreateTimer(taskId);
+        timer.ElapsedTime = timeSpent;
     }
 
     public void DeleteTask(int choice)
     {
         var tasks = _taskRepository.GetTasks();
-        _taskTimerManager.RemoveTimer(tasks[choice].Id);
+        _timerRepository.RemoveTimer(tasks[choice].Id);
         _taskRepository.RemoveTask(tasks[choice]);
     }
 
@@ -37,39 +46,36 @@ public class TaskManager
         selectedTask.IsCompleted = true;
     }
 
-    public void LoadTask(string title, string description, string deadline, bool isCompleted, TimeSpan timeSpent)
-    {
-        var task = new MainEntities_Task(title, description, deadline, isCompleted, timeSpent);
-        var timer = _taskTimerManager.CreateTimer();
-        timer.ElapsedTime = timeSpent;
-        _taskRepository.AddTask(task);
-    }
-
-    public void SaveTasks(string filePath)
+    public void SaveTasks()
     {
         var tasks = _taskRepository.GetTasks();
-        _jsonManager.Serialize(filePath, tasks.Values);
+        _jsonManager.Serialize(FilePath, tasks.Values);
     }
 
-    public void LoadTasks(string filePath)
+    public void LoadTasks()
     {
-        var oldTasks = _taskRepository.GetTasks();
+        var newTasks = _jsonManager.Deserialize<List<Task>>(FilePath);
         
-        var newTasks = _jsonManager.Deserialize<List<Task>>(filePath);
-        
-        if (oldTasks.Count != 0)
+        foreach (var task in newTasks!)
         {
-            foreach (var task in oldTasks)
-            {
-                _taskRepository.RemoveTask(task.Value);
-            }
-        }
-        
-        foreach (var task in newTasks)
-        {
-            LoadTask(task.Title, task.Description, task.Deadline, task.IsCompleted, task.TimeSpent);
+            AddTask(task.Title, task.Description, task.Deadline, task.IsCompleted, task.TimeSpent);
         }
         
         _taskRepository.SortTasks();
+    }
+    
+    public bool StartTimer(int taskId)
+    {
+        var timer = _timerRepository.GetTimer(taskId);
+        return timer.StartTimer();
+    }
+    
+    public bool StopTimer(int taskId)
+    {
+        var timer = _timerRepository.GetTimer(taskId);
+        var result = timer.StopTimer();
+        var tasks = _taskRepository.GetTasks();
+        tasks[taskId].TimeSpent = timer.ElapsedTime;
+        return result;
     }
 }

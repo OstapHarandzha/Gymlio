@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Microsoft.VisualBasic.CompilerServices;
 
 namespace ToDo.Managers;
 
@@ -13,7 +12,15 @@ public class JsonManager
 
     public T? Deserialize<T>(string filePath)
     {
-        var jsonToDeserialize = File.ReadAllText(filePath);
-        return JsonSerializer.Deserialize<T>(jsonToDeserialize);
+        try
+        {
+            var jsonToDeserialize = File.ReadAllText(filePath);
+            return JsonSerializer.Deserialize<T>(jsonToDeserialize);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
     }
 }

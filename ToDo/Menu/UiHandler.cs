@@ -1,5 +1,6 @@
 using ToDo.Exceptions;
 using ToDo.Managers;
+using ToDo.Repositories;
 using ToDo.Utilities;
 using Task = ToDo.Entities.Task;
 
@@ -10,14 +11,13 @@ public class UiHandler
     private readonly InputReader _inputReader = new();
     private readonly TaskRepository _taskRepository;
     private readonly TaskManager _taskManager;
-    private readonly TaskTimerManager _taskTimerManager;
 
     public UiHandler()
     {
         var jsonManager = new JsonManager();
-        _taskRepository = new TaskRepository(jsonManager);
-        _taskTimerManager = new TaskTimerManager(_taskRepository);
-        _taskManager = new TaskManager(jsonManager, _taskRepository, _taskTimerManager);
+        _taskRepository = new TaskRepository();
+        var timerRepository = new TimerRepository();
+        _taskManager = new TaskManager(jsonManager, _taskRepository, timerRepository);
     }
 
     public void AddTask()
@@ -110,7 +110,7 @@ public class UiHandler
             
             var selectedTask = tasks[choice];
 
-            Console.WriteLine(_taskTimerManager.StartTimer(selectedTask.Id) ? "Timer started successfully" : "Timer is already running");
+            Console.WriteLine(_taskManager.StartTimer(selectedTask.Id) ? "Timer started successfully" : "Timer is already running");
             break;
         }
     }
@@ -127,33 +127,20 @@ public class UiHandler
             
             var selectedTask = tasks[choice];
             
-            Console.WriteLine(_taskTimerManager.StopTimer(selectedTask.Id) ? "Timer stopped successfully" : "Timer ain't running");
+            Console.WriteLine(_taskManager.StopTimer(selectedTask.Id) ? "Timer stopped successfully" : "Timer ain't running");
             break;
         }
     }
 
     public void SaveTasks()
     {
-        while (true)
-        {
-            if (!DisplayTasks()) return;
-            Console.WriteLine("Choose the file location (or 0 to return):");
-            var filePath = _inputReader.ReadStringInput();
-            if (filePath == "0") return;
-
-            _taskManager.SaveTasks(filePath);
-            Console.WriteLine("All tasks saved successfully");
-            break;
-        }
+        _taskManager.SaveTasks();
+        Console.WriteLine("All tasks saved successfully");
     }
     
     public void LoadTasks()
     {
-        Console.WriteLine("Choose the file location (or 0 to return):");
-        var filePath = _inputReader.ReadPathInput();
-        if (filePath == "0") return;
-        
-        _taskManager.LoadTasks(filePath);
+        _taskManager.LoadTasks();
         Console.WriteLine("All tasks loaded successfully");
     }
 }

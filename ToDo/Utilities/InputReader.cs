@@ -1,8 +1,10 @@
-namespace To_Do;
+using Task = ToDo.Entities.Task;
 
-public static class InputReader
+namespace ToDo.Utilities;
+
+public class InputReader
 {
-    public static string? ReadStringInput()
+    public string ReadStringInput()
     {
         while (true)
         {
@@ -18,7 +20,7 @@ public static class InputReader
         }
     }
     
-    public static int ReadIntInput()
+    public int ReadIntInput()
     {
         while (true)
         {
@@ -38,5 +40,22 @@ public static class InputReader
 
             Console.WriteLine("Please enter a valid number:");
         }
-    } 
+    }
+
+    public int ReadTaskIdInput(Dictionary<int, Task> tasks)
+    {
+        while (true)
+        {
+            int choice = ReadIntInput();
+            if (choice == 0) return 0; 
+            if (choice < 0 || !tasks.ContainsKey(choice))
+            {
+                Console.WriteLine("Invalid task id");
+                continue;
+            }
+            return choice;
+        }
+        
+    }
+
 }

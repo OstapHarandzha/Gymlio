@@ -1,4 +1,4 @@
-namespace To_Do;
+namespace ToDo.Menu;
 
 class Program
 {
@@ -21,6 +21,8 @@ class Program
             Console.WriteLine("4.Start timer for the task");
             Console.WriteLine("5.Stop timer for the task");
             Console.WriteLine("6.Mark a task as completed");
+            Console.WriteLine("7.Save tasks to file");
+            Console.WriteLine("8.Load tasks from file");
             Console.WriteLine("0.End the program");
 
             for (int i = 0; i < 50; i++) { Console.Write("*"); }
@@ -48,11 +50,17 @@ class Program
                 case "6":
                     ui.MarkTaskAsCompleted();
                     break;
+                case "7":
+                    ui.SaveTasks();
+                    break;
+                case "8":
+                    ui.LoadTasks();
+                    break;
             }
         } while (choice != "0");
     }
 
-    static void Main(string[] args)
+    private static void Main(string[] args)
     {
         ShowMenu();
     }

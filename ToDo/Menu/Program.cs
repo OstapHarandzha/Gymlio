@@ -15,14 +15,15 @@ class Program
 
             Console.WriteLine("Hello User!");
             Console.WriteLine("Choose the option from list below:");
-            Console.WriteLine("1.Add a task");
-            Console.WriteLine("2.View tasks");
-            Console.WriteLine("3.Delete a task");
-            Console.WriteLine("4.Start timer for the task");
-            Console.WriteLine("5.Stop timer for the task");
-            Console.WriteLine("6.Mark a task as completed");
-            Console.WriteLine("7.Save tasks to file");
-            Console.WriteLine("8.Load tasks from file");
+            Console.WriteLine("1.Add an assignment");
+            Console.WriteLine("2.View assignments");
+            Console.WriteLine("3.Delete an assignment");
+            Console.WriteLine("4.Start timer for the assignment");
+            Console.WriteLine("5.Stop timer for the assignment");
+            Console.WriteLine("6.Mark an assignment as completed");
+            Console.WriteLine("7.Save assignments to file");
+            Console.WriteLine("8.Load assignments from file");
+            Console.WriteLine("9 Multi-threading simulation");
             Console.WriteLine("0.End the program");
 
             for (int i = 0; i < 50; i++) { Console.Write("*"); }
@@ -33,13 +34,13 @@ class Program
             switch (choice)
             {
                 case "1":
-                    ui.AddTask();
+                    ui.AddAssignment();
                     break;
                 case "2":
-                    ui.DisplayTasks();
+                    ui.DisplayAssignments();
                     break;
                 case "3":
-                    ui.DeleteTask();
+                    ui.DeleteAssignment();
                     break;
                 case "4":
                     ui.StartTimer();
@@ -51,10 +52,13 @@ class Program
                     ui.MarkTaskAsCompleted();
                     break;
                 case "7":
-                    ui.SaveTasks();
+                    ui.SaveAssignments();
                     break;
                 case "8":
-                    ui.LoadTasks();
+                    ui.LoadAssignments();
+                    break;
+                case "9":
+                    ui.MultiThreadingSimulation();
                     break;
             }
         } while (choice != "0");

@@ -2,27 +2,26 @@ using ToDo.Exceptions;
 using ToDo.Managers;
 using ToDo.Repositories;
 using ToDo.Utilities;
-using Task = ToDo.Entities.Task;
 
 namespace ToDo.Menu;
 
 public class UiHandler
 {
     private readonly InputReader _inputReader = new();
-    private readonly TaskRepository _taskRepository;
-    private readonly TaskManager _taskManager;
+    private readonly AssignmentRepository _assignmentRepository;
+    private readonly AssignmentManager _assignmentManager;
 
     public UiHandler()
     {
         var logger = new Logger();
         var jsonManager = new JsonManager(logger);
-        _taskRepository = new TaskRepository();
+        _assignmentRepository = new AssignmentRepository();
         var timerRepository = new TimerRepository();
-        _taskManager = new TaskManager(jsonManager, _taskRepository, timerRepository);
+        _assignmentManager = new AssignmentManager(jsonManager, _assignmentRepository, timerRepository);
         
     }
 
-    public void AddTask()
+    public void AddAssignment()
     {
         Console.WriteLine("Title:");
         var title = _inputReader.ReadStringInput();
@@ -34,41 +33,41 @@ public class UiHandler
         var deadline = _inputReader.ReadStringInput();
         if (deadline == "!") { deadline = DateTime.Now.ToString("dd.MM.yyyy"); }
         
-        _taskManager.AddTask(title, description, deadline);
-        Console.WriteLine("Task added successfully!");
+        _assignmentManager.AddAssignment(title, description, deadline);
+        Console.WriteLine("Assignment added successfully!");
     }
 
-    public void DeleteTask()
+    public void DeleteAssignment()
     {
         while (true)
         {
-            if (!DisplayTasks()) return;
-            var tasks = _taskRepository.GetTasks();
-            Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = _inputReader.ReadTaskIdInput(tasks);
+            if (!DisplayAssignments()) return;
+            var assignments = _assignmentRepository.GetAssignments();
+            Console.WriteLine("Choose the assignment id (or 0 to return): ");
+            var choice = _inputReader.ReadTaskIdInput(assignments);
             if (choice == 0) return;
             
-            _taskManager.DeleteTask(choice);
-            Console.WriteLine("Task deleted successfully!");
+            _assignmentManager.RemoveAssignment(choice);
+            Console.WriteLine("Assignment deleted successfully!");
             break;
         }
     }
 
-    public bool DisplayTasks()
+    public bool DisplayAssignments()
     {
-        var tasks = _taskRepository.GetTasks();
-        if (tasks.Count == 0)
+        var assignments = _assignmentRepository.GetAssignments();
+        if (assignments.Count == 0)
         {
-            Console.WriteLine("No tasks found");
+            Console.WriteLine("No assignments found");
             return false;
         }
 
         var iterator = 1;
-        foreach (var task in tasks.Values)
+        foreach (var assignment in assignments.Values)
         {
             try
             {
-                Console.WriteLine($"{iterator}. {task}");
+                Console.WriteLine($"{iterator}. {assignment}");
                 iterator++;
             }
             catch (TimerOperationException e)
@@ -88,14 +87,14 @@ public class UiHandler
     {
         while (true)
         {
-            if (!DisplayTasks()) return;
-            var tasks = _taskRepository.GetTasks();
-            Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = _inputReader.ReadTaskIdInput(tasks);
+            if (!DisplayAssignments()) return;
+            var assignments = _assignmentRepository.GetAssignments();
+            Console.WriteLine("Choose the assignment id (or 0 to return): ");
+            var choice = _inputReader.ReadTaskIdInput(assignments);
             if (choice == 0) return;
             
-            _taskManager.MarkTaskAsCompleted(choice);
-            Console.WriteLine("Task marked as completed successfully");
+            _assignmentManager.MarkTaskAsCompleted(choice);
+            Console.WriteLine("Assignment marked as completed successfully");
             break;
         }
     }
@@ -104,15 +103,15 @@ public class UiHandler
     {
         while (true)
         {
-            if (!DisplayTasks()) return;
-            var tasks = _taskRepository.GetTasks();
-            Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = _inputReader.ReadTaskIdInput(tasks);
+            if (!DisplayAssignments()) return;
+            var assignments = _assignmentRepository.GetAssignments();
+            Console.WriteLine("Choose the assignment id (or 0 to return): ");
+            var choice = _inputReader.ReadTaskIdInput(assignments);
             if (choice == 0) return;
             
-            var selectedTask = tasks[choice];
+            var selectedAssignment = assignments[choice];
 
-            Console.WriteLine(_taskManager.StartTimer(selectedTask.Id) ? "Timer started successfully" : "Timer is already running");
+            Console.WriteLine(_assignmentManager.StartTimer(selectedAssignment.Id) ? "Timer started successfully" : "Timer is already running");
             break;
         }
     }
@@ -121,29 +120,34 @@ public class UiHandler
     {
         while (true)
         {
-            if (!DisplayTasks()) return;
-            var tasks = _taskRepository.GetTasks();
-            Console.WriteLine("Choose the task id (or 0 to return): ");
-            var choice = _inputReader.ReadTaskIdInput(tasks);
+            if (!DisplayAssignments()) return;
+            var assignments = _assignmentRepository.GetAssignments();
+            Console.WriteLine("Choose the assignment id (or 0 to return): ");
+            var choice = _inputReader.ReadTaskIdInput(assignments);
             if (choice == 0) return;
             
-            var selectedTask = tasks[choice];
+            var selectedAssignment = assignments[choice];
             
-            Console.WriteLine(_taskManager.StopTimer(selectedTask.Id) ? "Timer stopped successfully" : "Timer ain't running");
+            Console.WriteLine(_assignmentManager.StopTimer(selectedAssignment.Id) ? "Timer stopped successfully" : "Timer ain't running");
             break;
         }
     }
 
-    public void SaveTasks()
+    public void SaveAssignments()
     {
-        _taskManager.SaveTasks();
-        Console.WriteLine("All tasks saved successfully");
+        _assignmentManager.SaveAssignments();
+        Console.WriteLine("All assignments saved successfully");
     }
     
-    public void LoadTasks()
+    public void LoadAssignments()
     {
-        _taskManager.LoadTasks();
-        Console.WriteLine("All tasks loaded successfully");
+        _assignmentManager.LoadAssignments();
+        Console.WriteLine("All assignment loaded successfully");
+    }
+
+    public void MultiThreadingSimulation()
+    {
+        _assignmentManager.MultiThreadingSimulation();
     }
 }
 

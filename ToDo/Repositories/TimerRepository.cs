@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using ToDo.Exceptions;
 using Timer = ToDo.Services.Timer;
 
@@ -5,18 +6,18 @@ namespace ToDo.Repositories;
 
 public class TimerRepository
 {
-    private readonly Dictionary<int, Timer> _taskTimers = new();
+    private readonly ConcurrentDictionary<int, Timer> _taskTimers = new();
 
     public Timer CreateTimer(int taskId)
     {
         Timer timer = new Timer();
-        _taskTimers.Add(taskId, timer);
+        _taskTimers.TryAdd(taskId, timer);
         return timer;
     }
 
     public void RemoveTimer(int taskId)
     {
-        if (!_taskTimers.Remove(taskId))
+        if (!_taskTimers.TryRemove(taskId, out _))
         {
             throw new TimerOperationException("Timer was not found", taskId);
         }

@@ -10,6 +10,7 @@ public class AssignmentManager
     private readonly AssignmentRepository _assignmentRepository;
     private readonly TimerRepository _timerRepository;
     private const string FilePath = "Assignments.json";
+    private readonly object loker = new object();
 
     public AssignmentManager(JsonManager jsonManager, AssignmentRepository assignmentRepository, TimerRepository timerRepository)
     {
@@ -36,8 +37,11 @@ public class AssignmentManager
     public void RemoveAssignment(int choice)
     {
         var assignments = _assignmentRepository.GetAssignments();
-        _timerRepository.RemoveTimer(assignments[choice].Id);
-        _assignmentRepository.RemoveAssignment(assignments[choice]);
+        if (assignments.TryGetValue(choice, out var assignmentToRemove))
+        {
+            _timerRepository.RemoveTimer(assignmentToRemove.Id);
+            _assignmentRepository.RemoveAssignment(assignmentToRemove);
+        }
     }
 
     public void MarkTaskAsCompleted(int choice)
@@ -80,17 +84,22 @@ public class AssignmentManager
 
     public void MultiThreadingSimulation()
     {
-        for (int i = 0; i < 20; i++)
+        const int amountToAdd = 50;
+        var tasksToAdd = new List<Task>();
+        for (int i = 0; i < amountToAdd; i++)
         {
-            Thread newThread = new(() => AddAssignment($"Title", $"", $""));
-            newThread.Start();
+            tasksToAdd.Add(Task.Run(() => AddAssignment($"Title", $"", $"")));
         }
+        Task.WhenAll(tasksToAdd).Wait();
 
-        for (int i = 20; i > 1; i--)
+        const int amountToRemove = 60;
+        var keysToRemove = _assignmentRepository.GetAssignments().Keys.Take(amountToRemove).ToList();
+        var tasksToRemove = new List<Task>();
+        foreach (var key in keysToRemove)
         {
-            Thread newThread = new(() => RemoveAssignment(i));
-            newThread.Start();
+            tasksToRemove.Add(Task.Run(() => RemoveAssignment(key)));
         }
+        Task.WhenAll(tasksToRemove).Wait();
     }
 }
 

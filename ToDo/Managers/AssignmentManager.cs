@@ -10,7 +10,6 @@ public class AssignmentManager
     private readonly AssignmentRepository _assignmentRepository;
     private readonly TimerRepository _timerRepository;
     private const string FilePath = "Assignments.json";
-    private readonly object loker = new object();
 
     public AssignmentManager(JsonManager jsonManager, AssignmentRepository assignmentRepository, TimerRepository timerRepository)
     {

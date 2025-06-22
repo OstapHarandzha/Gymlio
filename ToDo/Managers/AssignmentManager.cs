@@ -1,6 +1,5 @@
 using ToDo.Entities;
 using ToDo.Repositories;
-using System.Threading;
 
 namespace ToDo.Managers;
 
@@ -10,6 +9,7 @@ public class AssignmentManager
     private readonly AssignmentRepository _assignmentRepository;
     private readonly TimerRepository _timerRepository;
     private const string FilePath = "Assignments.json";
+    private readonly object _locker = new();
 
     public AssignmentManager(JsonManager jsonManager, AssignmentRepository assignmentRepository, TimerRepository timerRepository)
     {
@@ -21,16 +21,23 @@ public class AssignmentManager
     public void AddAssignment(string title, string description, string deadline)
     {
         var assignment = new Assignment(title, description, deadline);
-        var assignmentId = _assignmentRepository.AddAssignment(assignment);
-        _timerRepository.CreateTimer(assignmentId);
+        await Thread.Sleep(2000);
+        lock (_locker)
+        {
+            var assignmentId = _assignmentRepository.AddAssignment(assignment);
+            _timerRepository.CreateTimer(assignmentId);
+        }
     }
     
     private void AddAssignment(string title, string description, string deadline, bool isCompleted, TimeSpan timeSpent)
     {
         var assignment = new Assignment(title, description, deadline, isCompleted, timeSpent);
-        var assignmentId = _assignmentRepository.AddAssignment(assignment);
-        var timer = _timerRepository.CreateTimer(assignmentId);
-        timer.ElapsedTime = timeSpent;
+        lock (_locker)
+        {
+            var assignmentId = _assignmentRepository.AddAssignment(assignment);
+            var timer = _timerRepository.CreateTimer(assignmentId);
+            timer.ElapsedTime = timeSpent;
+        }
     }
 
     public void RemoveAssignment(int choice)
@@ -47,13 +54,19 @@ public class AssignmentManager
     {
         var assignments = _assignmentRepository.GetAssignments();
         var selectedAssignment = assignments[choice];
-        selectedAssignment.IsCompleted = true;
+        lock (_locker)
+        {
+            selectedAssignment.IsCompleted = true;
+        }
     }
 
     public void SaveAssignments()
     {
         var assignments = _assignmentRepository.GetAssignments();
-        _jsonManager.Serialize(FilePath, assignments.Values);
+        lock (_locker)
+        {
+            _jsonManager.Serialize(FilePath, assignments.Values);
+        }
     }
 
     public void LoadAssignments()
@@ -69,46 +82,45 @@ public class AssignmentManager
     public bool StartTimer(int assignmentId)
     {
         var timer = _timerRepository.GetTimer(assignmentId);
-        return timer.StartTimer();
+        lock (_locker)
+        {
+            return timer.StartTimer();
+        }
     }
     
     public bool StopTimer(int assignmentId)
     {
         var timer = _timerRepository.GetTimer(assignmentId);
-        var result = timer.StopTimer();
         var assignments = _assignmentRepository.GetAssignments();
-        assignments[assignmentId].TimeSpent = timer.ElapsedTime;
-        return result;
+        lock (_locker)
+        {
+            var result = timer.StopTimer();
+            assignments[assignmentId].TimeSpent = timer.ElapsedTime;
+            return result;
+        }
     }
 
-    public void MultiThreadingSimulation()
+    public async Task RunSimulationAsync()
     {
-        const int amountToAdd = 50;
+        const int amountToAdd = 10;
         var tasksToAdd = new List<Task>();
         for (int i = 0; i < amountToAdd; i++)
         {
             tasksToAdd.Add(Task.Run(() => AddAssignment($"Title", $"", $"")));
         }
-        Task.WhenAll(tasksToAdd).Wait();
+        await Task.WhenAll(tasksToAdd);
 
-        const int amountToRemove = 60;
+        const int amountToRemove = 5;
+        
         var keysToRemove = _assignmentRepository.GetAssignments().Keys.Take(amountToRemove).ToList();
         var tasksToRemove = new List<Task>();
         foreach (var key in keysToRemove)
         {
             tasksToRemove.Add(Task.Run(() => RemoveAssignment(key)));
         }
-        Task.WhenAll(tasksToRemove).Wait();
+        await Task.WhenAll(tasksToRemove);
     }
 }
-
-
-
-
-
-
-
-
 
 
 

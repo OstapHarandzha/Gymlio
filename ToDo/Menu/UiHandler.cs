@@ -145,9 +145,9 @@ public class UiHandler
         Console.WriteLine("All assignment loaded successfully");
     }
 
-    public void MultiThreadingSimulation()
+    public async Task RunSimulationAsync()
     {
-        _assignmentManager.MultiThreadingSimulation();
+        await _assignmentManager.RunSimulationAsync();
     }
 }
 

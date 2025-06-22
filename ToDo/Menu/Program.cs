@@ -2,7 +2,7 @@ namespace ToDo.Menu;
 
 class Program
 {
-    public static void ShowMenu()
+    private static async Task ShowMenu()
     {
         var ui = new UiHandler();
         
@@ -58,14 +58,14 @@ class Program
                     ui.LoadAssignments();
                     break;
                 case "9":
-                    ui.MultiThreadingSimulation();
+                    await ui.RunSimulationAsync();
                     break;
             }
         } while (choice != "0");
     }
 
-    private static void Main(string[] args)
+    private static async Task Main(string[] args)
     {
-        ShowMenu();
+        await ShowMenu();
     }
 }

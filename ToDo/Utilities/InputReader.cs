@@ -1,4 +1,5 @@
-using Task = ToDo.Entities.Task;
+using System.Collections.Concurrent;
+using ToDo.Entities;
 
 namespace ToDo.Utilities;
 
@@ -42,7 +43,7 @@ public class InputReader
         }
     }
 
-    public int ReadTaskIdInput(Dictionary<int, Task> tasks)
+    public int ReadTaskIdInput(ConcurrentDictionary<int, Assignment> tasks)
     {
         while (true)
         {

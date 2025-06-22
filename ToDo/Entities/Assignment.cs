@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace ToDo.Entities;
 
-public class Task
+public class Assignment
 {
     public int Id { get; set; }
     public string Title { get; set; }
@@ -11,7 +11,7 @@ public class Task
     public bool IsCompleted { get; set; }
     public TimeSpan TimeSpent { get; set; }
 
-    public Task(string title, string description, string deadline)
+    public Assignment(string title, string description, string deadline)
     {
         Title = title;
         Description = description;
@@ -19,7 +19,7 @@ public class Task
     }
 
     [JsonConstructor]
-    public Task(string title, string description, string deadline, bool isCompleted, TimeSpan timeSpent)
+    public Assignment(string title, string description, string deadline, bool isCompleted, TimeSpan timeSpent)
     {
         Title = title;
         Description = description;
@@ -30,12 +30,12 @@ public class Task
 
     public override string ToString()
     {
-        var taskString = $"Id:{Id}\n" +
+        var assignmentString = $"Id:{Id}\n" +
                          $"{Title} (Up to: {Deadline})\n" +
                          $"Description: {Description}\n" +
                          $"Status: {(IsCompleted ? "Completed" : "Is not completed")}\n" + 
                          $"Time spent: {TimeSpent}\n" +
                          $"*************************************************************\n";
-        return taskString;
+        return assignmentString;
     }
 }

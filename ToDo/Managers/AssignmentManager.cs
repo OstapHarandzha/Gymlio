@@ -41,11 +41,14 @@ public class AssignmentManager
 
     public void RemoveAssignment(int choice)
     {
-        var assignments = _assignmentRepository.GetAssignments();
-        if (assignments.TryGetValue(choice, out var assignmentToRemove))
+        lock (_locker)
         {
-            _timerRepository.RemoveTimer(assignmentToRemove.Id);
-            _assignmentRepository.RemoveAssignment(assignmentToRemove);
+            var assignments = _assignmentRepository.GetAssignments();
+            if (assignments.TryGetValue(choice, out var assignmentToRemove))
+            {
+                _timerRepository.RemoveTimer(assignmentToRemove.Id);
+                _assignmentRepository.RemoveAssignment(assignmentToRemove);
+            }
         }
     }
 

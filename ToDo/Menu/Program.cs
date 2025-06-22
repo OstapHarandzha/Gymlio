@@ -58,7 +58,7 @@ class Program
                     ui.LoadAssignments();
                     break;
                 case "9":
-                    await ui.RunSimulationAsync();
+                    _ = ui.RunSimulationAsync();
                     break;
             }
         } while (choice != "0");

@@ -21,7 +21,6 @@ public class AssignmentManager
     public void AddAssignment(string title, string description, string deadline)
     {
         var assignment = new Assignment(title, description, deadline);
-        await Thread.Sleep(2000);
         lock (_locker)
         {
             var assignmentId = _assignmentRepository.AddAssignment(assignment);
@@ -106,12 +105,21 @@ public class AssignmentManager
         var tasksToAdd = new List<Task>();
         for (int i = 0; i < amountToAdd; i++)
         {
+            await Task.Delay(500);
             tasksToAdd.Add(Task.Run(() => AddAssignment($"Title", $"", $"")));
         }
         await Task.WhenAll(tasksToAdd);
 
+        const int amountToStartTimer = 3;
+        var keysToStartTimer = _assignmentRepository.GetAssignments().Keys.TakeLast(amountToStartTimer).ToList();
+        var tasksToStartTimer = new List<Task>();
+        foreach (var key in keysToStartTimer)
+        {
+            tasksToStartTimer.Add(Task.Run(() => StartTimer(key)));
+        }
+        await Task.WhenAll(tasksToStartTimer);
+
         const int amountToRemove = 5;
-        
         var keysToRemove = _assignmentRepository.GetAssignments().Keys.Take(amountToRemove).ToList();
         var tasksToRemove = new List<Task>();
         foreach (var key in keysToRemove)
@@ -119,6 +127,7 @@ public class AssignmentManager
             tasksToRemove.Add(Task.Run(() => RemoveAssignment(key)));
         }
         await Task.WhenAll(tasksToRemove);
+        Console.WriteLine("Simulation finished");
     }
 }
 

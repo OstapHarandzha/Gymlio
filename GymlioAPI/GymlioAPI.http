@@ -1,0 +1,6 @@
+@GymlioAPI_HostAddress = http://localhost:5281
+
+GET {{GymlioAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

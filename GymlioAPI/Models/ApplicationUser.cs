@@ -1,9 +1,7 @@
-using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Identity;
 
 namespace GymlioAPI.Models;
 
-[Table(nameof(ApplicationUser))]
 public class ApplicationUser : IdentityUser<int>
 {
     public string? FirstName { get; set; }

@@ -7,14 +7,11 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace GymlioAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class Test1 : Migration
+    public partial class InitialMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "Account");
-
             migrationBuilder.CreateTable(
                 name: "AspNetRoles",
                 columns: table => new
@@ -166,7 +163,7 @@ namespace GymlioAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "GymPasses",
+                name: "GymPass",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -176,9 +173,9 @@ namespace GymlioAPI.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_GymPasses", x => x.Id);
+                    table.PrimaryKey("PK_GymPass", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_GymPasses_AspNetUsers_ApplicationUserId",
+                        name: "FK_GymPass_AspNetUsers_ApplicationUserId",
                         column: x => x.ApplicationUserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
@@ -223,8 +220,8 @@ namespace GymlioAPI.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_GymPasses_ApplicationUserId",
-                table: "GymPasses",
+                name: "IX_GymPass_ApplicationUserId",
+                table: "GymPass",
                 column: "ApplicationUserId",
                 unique: true);
         }
@@ -248,28 +245,13 @@ namespace GymlioAPI.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "GymPasses");
+                name: "GymPass");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");
-
-            migrationBuilder.CreateTable(
-                name: "Account",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    Password = table.Column<string>(type: "text", nullable: false),
-                    Username = table.Column<string>(type: "text", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Account", x => x.Id);
-                });
         }
     }
 }

@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace GymlioAPI.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250703142749_Test1")]
-    partial class Test1
+    [Migration("20250708142534_InitialMigration")]
+    partial class InitialMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -120,7 +120,7 @@ namespace GymlioAPI.Migrations
                     b.HasIndex("ApplicationUserId")
                         .IsUnique();
 
-                    b.ToTable("GymPasses");
+                    b.ToTable("GymPass");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>

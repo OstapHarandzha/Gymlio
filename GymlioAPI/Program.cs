@@ -36,13 +36,14 @@ public class Program
         app.UseAuthentication();
         app.UseAuthorization();
 
-        app.MapPost("sign-up", ([FromServices] IUserService userService,
+        app.MapPost("/sign-up", ([FromServices] IUserService userService,
             [FromBody] SignUpModel model) => userService.RegisterUserAsync(model));
         
-        app.MapPost("sign-in", ([FromServices] IUserService userService,
+        app.MapPost("/sign-in", ([FromServices] IUserService userService,
             [FromBody] SignInModel model) => userService.LoginUserAsync(model));
 
-        app.Map("/hello", () => "Hello World").RequireAuthorization();
+        app.MapGet("/hello", () => "Hello World")
+            .RequireAuthorization();
         
         //5. We run the app
         app.Run();

@@ -1,5 +1,6 @@
 using Battleship.Data;
 using Battleship.DTO;
+using Battleship.Exceptions;
 using Battleship.Models;
 using Battleship.Services.Abstractions;
 using Microsoft.AspNetCore.Identity;
@@ -24,23 +25,23 @@ public class UserService(
         var result = await userManager.CreateAsync(user, model.Password);
         
         if (!result.Succeeded) 
-            throw new Exception("Registration failed");
+            throw new SignUpFailedException("Registration failed");
 
         return new AuthModel
         {
             Token = jwtService.GenerateJwtToken(user.Id, user.UserName),
-        };  
+        };
     }
 
     public async Task<AuthModel> LoginUserAsync(SignInModel model)
     {
         var user = await dbContext.Users.FirstOrDefaultAsync(u => u.UserName == model.Username);
         if (user == null)
-            throw new Exception("User not found");
+            throw new SignInFailedException("User not found");
         
         var isPasswordValid = await userManager.CheckPasswordAsync(user, model.Password);
         if (!isPasswordValid)
-            throw new Exception("Invalid password");
+            throw new SignInFailedException("Invalid password");
 
         return new AuthModel
         {

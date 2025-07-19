@@ -2,6 +2,7 @@ using Battleship.DTO;
 using Battleship.Extenstions;
 using Battleship.Services.Abstractions;
 using Battleship.Services.Implementations;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Battleship;
@@ -29,13 +30,16 @@ public class Program
         app.UseSwagger();
         app.UseSwaggerUI();
         
-        //app.UseAuthentication();
-        //app.UseAuthorization();
+        app.UseAuthentication();
+        app.UseAuthorization();
 
         app.MapPost("/sign-up", ([FromServices] IUserService userService,
             [FromBody] SignUpModel model) => userService.RegisterUserAsync(model));
         
-        app.MapGet("/", () => "Hello World!");
+        app.MapPost("/sign-in", ([FromServices] IUserService userService,
+            [FromBody] SignInModel model) => userService.LoginUserAsync(model));
+        
+        app.MapGet("/", () => "Hello World!").RequireAuthorization();
         
 
         //5. Run the app

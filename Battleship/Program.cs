@@ -32,15 +32,9 @@ public class Program
         
         app.UseAuthentication();
         app.UseAuthorization();
-
-        app.MapPost("/sign-up", ([FromServices] IUserService userService,
-            [FromBody] SignUpModel model) => userService.RegisterUserAsync(model));
         
-        app.MapPost("/sign-in", ([FromServices] IUserService userService,
-            [FromBody] SignInModel model) => userService.LoginUserAsync(model));
-        
-        app.MapGet("/", () => "Hello World!").RequireAuthorization();
-        
+        app.MapAuthRoutes();
+        app.MapApiRoutes();
 
         //5. Run the app
         app.Run();

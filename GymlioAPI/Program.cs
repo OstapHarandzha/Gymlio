@@ -4,7 +4,7 @@ namespace GymlioAPI;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         //1. Got the builder
         var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +14,8 @@ public class Program
             .AddPersistance(builder.Configuration)
             .AddAuth(builder.Configuration)
             .AddApplicationServices();
+
+        await builder.Services.ApplyMigrationsAsync();
         
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();

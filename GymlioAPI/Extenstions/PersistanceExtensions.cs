@@ -42,4 +42,14 @@ public static class PersistanceExtensions
         
         return services;
     }
+
+    public static async Task ApplyMigrationsAsync(this IServiceCollection services)
+    {
+        var dbContext = services.BuildServiceProvider().GetRequiredService<ApplicationDbContext>();
+
+        if ((await dbContext.Database.GetPendingMigrationsAsync()).Any())
+        {
+            await dbContext.Database.MigrateAsync();
+        }
+    }
 }

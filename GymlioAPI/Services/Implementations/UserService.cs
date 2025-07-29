@@ -17,6 +17,8 @@ public class UserService(
     {
         var user = new User
         {
+            FirstName = model.FirstName,
+            LastName = model.LastName,
             UserName = model.Username,
             Email = model.Email,
             RegistrationDate = DateTime.UtcNow

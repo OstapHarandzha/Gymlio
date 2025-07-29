@@ -19,7 +19,7 @@ public class User : IdentityUser
     [StringLength(255)]
     public string? Gender { get; set; }
     
-    public DateTime RegistrationDate { get; set; }
+    public DateTime RegistrationDate { get; set; } = DateTime.UtcNow;
     
     //Navigation property
     public List<Payment> Payments { get; set; } = new();

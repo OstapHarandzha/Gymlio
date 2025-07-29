@@ -1,6 +1,6 @@
-using Battleship.DTO;
+using GymlioAPI.DTO;
 
-namespace Battleship.Services.Abstractions;
+namespace GymlioAPI.Services.Abstractions;
 
 public interface IUserService
 {

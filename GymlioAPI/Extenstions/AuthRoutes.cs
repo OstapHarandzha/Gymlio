@@ -1,8 +1,8 @@
-using Battleship.DTO;
-using Battleship.Services.Abstractions;
+using GymlioAPI.DTO;
+using GymlioAPI.Services.Abstractions;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Battleship.Extenstions;
+namespace GymlioAPI.Extenstions;
 
 public static class AuthRoutes
 {

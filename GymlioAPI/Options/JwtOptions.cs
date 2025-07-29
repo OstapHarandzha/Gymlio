@@ -1,4 +1,4 @@
-namespace Battleship.Options;
+namespace GymlioAPI.Options;
 
 public class JwtOptions
 {

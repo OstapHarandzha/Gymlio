@@ -1,12 +1,12 @@
-using Battleship.Data;
-using Battleship.DTO;
-using Battleship.Exceptions;
-using Battleship.Models;
-using Battleship.Services.Abstractions;
+using GymlioAPI.Data;
+using GymlioAPI.DTO;
+using GymlioAPI.Exceptions;
+using GymlioAPI.Models;
+using GymlioAPI.Services.Abstractions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace Battleship.Services.Implementations;
+namespace GymlioAPI.Services.Implementations;
 
 public class UserService(
     UserManager<User> userManager,

@@ -1,9 +1,9 @@
 using System.Text;
-using Battleship.Options;
+using GymlioAPI.Options;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
-namespace Battleship.Extenstions;
+namespace GymlioAPI.Extenstions;
 
 public static class AuthExtenstions
 {

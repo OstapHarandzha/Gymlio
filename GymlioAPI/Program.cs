@@ -1,11 +1,6 @@
-using Battleship.DTO;
-using Battleship.Extenstions;
-using Battleship.Services.Abstractions;
-using Battleship.Services.Implementations;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+using GymlioAPI.Extenstions;
 
-namespace Battleship;
+namespace GymlioAPI;
 
 public class Program
 {

@@ -1,12 +1,12 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using Battleship.Options;
-using Battleship.Services.Abstractions;
+using GymlioAPI.Options;
+using GymlioAPI.Services.Abstractions;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
-namespace Battleship.Services.Implementations;
+namespace GymlioAPI.Services.Implementations;
 
 public class JwtService : IJwtService
 {

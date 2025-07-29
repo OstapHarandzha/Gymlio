@@ -1,4 +1,4 @@
-namespace Battleship.Exceptions;
+namespace GymlioAPI.Exceptions;
 
 public class SignUpFailedException : Exception
 {

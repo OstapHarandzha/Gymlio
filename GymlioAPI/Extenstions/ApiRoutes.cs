@@ -1,4 +1,4 @@
-namespace Battleship.Extenstions;
+namespace GymlioAPI.Extenstions;
 
 public static class ApiRoutes
 {

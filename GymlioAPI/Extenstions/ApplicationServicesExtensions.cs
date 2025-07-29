@@ -1,7 +1,7 @@
-using Battleship.Services.Abstractions;
-using Battleship.Services.Implementations;
+using GymlioAPI.Services.Abstractions;
+using GymlioAPI.Services.Implementations;
 
-namespace Battleship.DTO;
+namespace GymlioAPI.Extenstions;
 
 public static class ApplicationServicesExtensions
 {

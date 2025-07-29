@@ -1,4 +1,4 @@
-namespace Battleship.Services.Abstractions;
+namespace GymlioAPI.Services.Abstractions;
 
 public interface IJwtService
 {

@@ -1,4 +1,4 @@
-namespace Battleship.DTO;
+namespace GymlioAPI.DTO;
 
 public class AuthModel
 {

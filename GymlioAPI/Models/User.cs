@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace Battleship.Models;
+namespace GymlioAPI.Models;
 
 public class User : IdentityUser
 {

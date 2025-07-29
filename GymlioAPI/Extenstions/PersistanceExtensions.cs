@@ -1,9 +1,9 @@
-using Battleship.Data;
-using Battleship.Models;
+using GymlioAPI.Data;
+using GymlioAPI.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace Battleship.Extenstions;
+namespace GymlioAPI.Extenstions;
 
 public static class PersistanceExtensions
 {

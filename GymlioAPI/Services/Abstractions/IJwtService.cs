@@ -1,6 +1,6 @@
-namespace GymlioAPI.Services.Abstractions;
+namespace Battleship.Services.Abstractions;
 
 public interface IJwtService
 {
-    public string GenerateJwtToken(int userId, string userName);
+    public string GenerateJwtToken(string userId, string username);
 }

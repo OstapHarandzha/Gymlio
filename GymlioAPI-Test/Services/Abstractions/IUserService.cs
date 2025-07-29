@@ -1,10 +1,11 @@
-using Battleship.DTO;
+using GymlioAPI.DTO;
+using GymlioAPI.Models;
 
-namespace Battleship.Services.Abstractions;
+namespace GymlioAPI.Services.Abstractions;
 
 public interface IUserService
 {
     Task<AuthModel> RegisterUserAsync(SignUpModel model);
-    
+
     Task<AuthModel> LoginUserAsync(SignInModel model);
 }

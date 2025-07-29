@@ -1,6 +1,6 @@
-namespace GymlioAPI.Models;
+namespace Battleship.DTO;
 
 public class AuthModel
 {
-    public string AccessToken { get; set; }
+    public string Token { get; set; }
 }

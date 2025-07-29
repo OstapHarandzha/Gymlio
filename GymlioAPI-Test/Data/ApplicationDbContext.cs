@@ -1,15 +1,17 @@
-using Battleship.Models;
+using GymlioAPI.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace Battleship.Data;
+namespace GymlioAPI.Data;
 
-public class ApplicationDbContext : IdentityDbContext<User, IdentityRole, string>
+public sealed class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityRole<int>, int>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
     {
-        
+
     }
+    
+    DbSet<GymPass> GymPasses { get; set; }
 }

@@ -1,9 +1,9 @@
-namespace GymlioAPI.Exceptions;
+namespace Battleship.Exceptions;
 
 public class SignInFailedException : Exception
 {
-    public SignInFailedException(string error) 
-        : base(error)
+    public SignInFailedException(string errorMessage) 
+        : base(errorMessage)
     {
         
     }

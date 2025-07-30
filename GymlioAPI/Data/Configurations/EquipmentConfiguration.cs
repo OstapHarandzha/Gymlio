@@ -9,7 +9,7 @@ public class EquipmentConfiguration : IEntityTypeConfiguration<Equipment>
     public void Configure(EntityTypeBuilder<Equipment> builder)
     {
         builder.HasKey(e => e.EquipmentId);
-        builder.Property(e => e.Name).IsRequired().HasMaxLength(255);
+        builder.Property(e => e.Name).IsRequired().HasMaxLength(DatabaseConstraints.StandardStringLength);
         builder.Property(e => e.MaxWeight).HasColumnType("decimal(10,2)");
         builder.Property(e => e.BuyDate).IsRequired();
     }

@@ -8,9 +8,9 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 {
     public void Configure(EntityTypeBuilder<User> builder)
     {
-        builder.Property(u => u.FirstName).IsRequired().HasMaxLength(255);
-        builder.Property(u => u.LastName).IsRequired().HasMaxLength(255);
+        builder.Property(u => u.FirstName).IsRequired().HasMaxLength(DatabaseConstraints.StandardStringLength);
+        builder.Property(u => u.LastName).IsRequired().HasMaxLength(DatabaseConstraints.StandardStringLength);
         builder.Property(u => u.DateOfBirth).IsRequired();
-        builder.Property(u => u.Gender).HasMaxLength(255);
+        builder.Property(u => u.Gender).HasMaxLength(DatabaseConstraints.StandardStringLength);
     }
 }

@@ -11,6 +11,6 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
         builder.HasKey(p => p.PaymentId);
         builder.Property(p => p.PaymentDate).IsRequired();
         builder.Property(p => p.Amount).IsRequired().HasColumnType("decimal(10,2)");
-        builder.Property(p => p.PaymentMethod).IsRequired().HasMaxLength(255);
+        builder.Property(p => p.PaymentMethod).IsRequired().HasMaxLength(DatabaseConstraints.StandardStringLength);
     }
 }

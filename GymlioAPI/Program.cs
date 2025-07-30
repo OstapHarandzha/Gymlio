@@ -1,51 +1,39 @@
-using GymlioAPI.DTO;
-using GymlioAPI.Extensions;
-using GymlioAPI.Services.Abstractions;
-using Microsoft.AspNetCore.Mvc;
+using GymlioAPI.Extenstions;
 
 namespace GymlioAPI;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
-        //1. We create the builder
+        //1. Got the builder
         var builder = WebApplication.CreateBuilder(args);
         
-        //2. We add services
+        //2. Services
         builder.Services
-            .AddPersistence(builder.Configuration)
+            .AddPersistance(builder.Configuration)
             .AddAuth(builder.Configuration)
             .AddApplicationServices();
+
+        await builder.Services.ApplyMigrationsAsync();
         
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
-
-        //3. We build the app
+        
+        //3. Build the app
         var app = builder.Build();
 
-        //4. We configure the HTTP request pipeline (Middleware)
-        if (app.Environment.IsDevelopment())
-        {
-            app.UseSwagger();
-            app.UseSwaggerUI();
-        }
-
-        app.UseHttpsRedirection();
-
+        //4. Configuration HTTP pipeline (Middleware)
+        app.UseSwagger();
+        app.UseSwaggerUI();
+        
         app.UseAuthentication();
         app.UseAuthorization();
-
-        app.MapPost("/sign-up", ([FromServices] IUserService userService,
-            [FromBody] SignUpModel model) => userService.RegisterUserAsync(model));
         
-        app.MapPost("/sign-in", ([FromServices] IUserService userService,
-            [FromBody] SignInModel model) => userService.LoginUserAsync(model));
+        app.MapAuthRoutes();
+        app.MapApiRoutes();
 
-        app.MapGet("/hello", () => "Hello World")
-            .RequireAuthorization();
-        
-        //5. We run the app
+        //5. Run the app
         app.Run();
     }
 }

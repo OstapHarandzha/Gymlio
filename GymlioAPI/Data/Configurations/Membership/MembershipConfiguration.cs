@@ -7,7 +7,7 @@ public class MembershipConfiguration : IEntityTypeConfiguration<Models.Membershi
 {
     public void Configure(EntityTypeBuilder<Models.Membership.Membership> builder)
     {
-        builder.HasKey(m => m.MembershipId);
+        builder.HasKey(m => m.Id);
         builder.Property(m => m.MembershipName).HasMaxLength(DatabaseConstraints.StandardStringLength);
         builder.Property(m => m.Price).HasColumnType(DatabaseConstraints.DecimalColumnType);
         builder.Property(m => m.AmountOfPersonalTrainingsPerWeek).IsRequired();

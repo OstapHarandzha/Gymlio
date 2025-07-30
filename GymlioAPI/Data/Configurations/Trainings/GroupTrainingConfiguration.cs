@@ -8,7 +8,7 @@ public class GroupTrainingConfiguration : IEntityTypeConfiguration<GroupTraining
 {
     public void Configure(EntityTypeBuilder<GroupTraining> builder)
     {
-        builder.HasKey(g => g.GroupTrainingId);
+        builder.HasKey(g => g.Id);
         builder.Property(gt => gt.GroupTrainingName).IsRequired().HasMaxLength(DatabaseConstraints.StandardStringLength);
         builder.Property(gt => gt.LimitOfPeople).IsRequired();
         builder.Property(gt => gt.Price).IsRequired().HasColumnType(DatabaseConstraints.DecimalColumnType);

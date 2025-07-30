@@ -8,7 +8,7 @@ public class AmenityConfiguration : IEntityTypeConfiguration<Amenity>
 {
     public void Configure(EntityTypeBuilder<Amenity> builder)
     {
-        builder.HasKey(a => a.AmenityId);
+        builder.HasKey(a => a.Id);
         builder.Property(a => a.Name).IsRequired().HasMaxLength(DatabaseConstraints.StandardStringLength);
         builder.Property(a => a.Description).IsRequired().HasMaxLength(DatabaseConstraints.DescriptiveStringLength);
     }

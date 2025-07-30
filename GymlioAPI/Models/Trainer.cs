@@ -6,7 +6,7 @@ namespace GymlioAPI.Models;
 
 public class Trainer
 {
-    public int TrainerId { get; set; }
+    public int Id { get; set; }
 
     public string FirstName { get; set; }
 

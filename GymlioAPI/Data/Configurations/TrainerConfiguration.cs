@@ -8,7 +8,7 @@ public class TrainerConfiguration : IEntityTypeConfiguration<Trainer>
 {
     public void Configure(EntityTypeBuilder<Trainer> builder)
     {
-        builder.HasKey(t => t.TrainerId);
+        builder.HasKey(t => t.Id);
         builder.Property(t => t.FirstName).IsRequired().HasMaxLength(DatabaseConstraints.StandardStringLength);
         builder.Property(t => t.LastName).IsRequired().HasMaxLength(DatabaseConstraints.StandardStringLength);
         builder.Property(t => t.YearsofExperience).IsRequired();

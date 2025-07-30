@@ -4,7 +4,7 @@ namespace GymlioAPI.Models.Trainings;
 
 public class GroupTraining
 {
-    public int GroupTrainingId { get; set; }
+    public int Id { get; set; }
 
     public string GroupTrainingName { get; set; }
 

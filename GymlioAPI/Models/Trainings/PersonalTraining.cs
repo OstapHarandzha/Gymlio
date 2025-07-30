@@ -2,7 +2,7 @@ namespace GymlioAPI.Models.Trainings;
 
 public class PersonalTraining
 {
-    public int PersonalTrainingId { get; set; }
+    public int Id { get; set; }
     
     public int DurationInMinutes { get; set; }
     

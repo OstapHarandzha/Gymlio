@@ -4,7 +4,7 @@ namespace GymlioAPI.Models.Membership;
 
 public class Membership
 {
-    public int MembershipId { get; set; }
+    public int Id { get; set; }
     
     public string MembershipName { get; set; }
 

@@ -8,7 +8,7 @@ public class PersonalTrainingConfiguration : IEntityTypeConfiguration<PersonalTr
 {
     public void Configure(EntityTypeBuilder<PersonalTraining> builder)
     {
-        builder.HasKey(p => p.PersonalTrainingId);
+        builder.HasKey(p => p.Id);
         builder.Property(p => p.DurationInMinutes).IsRequired();
         builder.Property(p => p.TotalPrice).IsRequired().HasColumnType(DatabaseConstraints.DecimalColumnType);
     }

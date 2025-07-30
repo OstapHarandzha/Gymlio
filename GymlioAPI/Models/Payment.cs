@@ -5,7 +5,7 @@ namespace GymlioAPI.Models;
 
 public class Payment
 {
-    public int PaymentId { get; set; }
+    public int Id { get; set; }
     
     public DateTime PaymentDate { get; set; }
     

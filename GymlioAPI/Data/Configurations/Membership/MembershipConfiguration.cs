@@ -9,7 +9,7 @@ public class MembershipConfiguration : IEntityTypeConfiguration<Models.Membershi
     {
         builder.HasKey(m => m.MembershipId);
         builder.Property(m => m.MembershipName).HasMaxLength(DatabaseConstraints.StandardStringLength);
-        builder.Property(m => m.Price).HasColumnType("decimal(10,2)");
+        builder.Property(m => m.Price).HasColumnType(DatabaseConstraints.DecimalColumnType);
         builder.Property(m => m.AmountOfPersonalTrainingsPerWeek).IsRequired();
         builder.Property(m => m.Description).IsRequired().HasMaxLength(DatabaseConstraints.DescriptiveStringLength);
     }

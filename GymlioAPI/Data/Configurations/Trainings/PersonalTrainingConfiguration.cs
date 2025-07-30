@@ -10,6 +10,6 @@ public class PersonalTrainingConfiguration : IEntityTypeConfiguration<PersonalTr
     {
         builder.HasKey(p => p.PersonalTrainingId);
         builder.Property(p => p.DurationInMinutes).IsRequired();
-        builder.Property(p => p.TotalPrice).IsRequired().HasColumnType("decimal(10,2)");
+        builder.Property(p => p.TotalPrice).IsRequired().HasColumnType(DatabaseConstraints.DecimalColumnType);
     }
 }

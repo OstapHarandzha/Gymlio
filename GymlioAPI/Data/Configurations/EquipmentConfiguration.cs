@@ -10,7 +10,7 @@ public class EquipmentConfiguration : IEntityTypeConfiguration<Equipment>
     {
         builder.HasKey(e => e.EquipmentId);
         builder.Property(e => e.Name).IsRequired().HasMaxLength(DatabaseConstraints.StandardStringLength);
-        builder.Property(e => e.MaxWeight).HasColumnType("decimal(10,2)");
+        builder.Property(e => e.MaxWeight).HasColumnType(DatabaseConstraints.DecimalColumnType);
         builder.Property(e => e.BuyDate).IsRequired();
     }
 }

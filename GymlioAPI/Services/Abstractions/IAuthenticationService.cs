@@ -2,7 +2,7 @@ using GymlioAPI.DTO;
 
 namespace GymlioAPI.Services.Abstractions;
 
-public interface IUserService
+public interface IAuthenticationService
 {
     Task<AuthModel> RegisterUserAsync(SignUpModel model);
     

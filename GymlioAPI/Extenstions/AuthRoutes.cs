@@ -6,12 +6,15 @@ namespace GymlioAPI.Extenstions;
 
 public static class AuthRoutes
 {
+    public const string SignUpRoute = "/sign-up";
+    public const string SignInRoute = "/sign-in";
+    
     public static void MapAuthRoutes(this WebApplication app)
     {
-        app.MapPost("/sign-up", ([FromServices] IUserService userService,
-            [FromBody] SignUpModel model) => userService.RegisterUserAsync(model));
+        app.MapPost(SignUpRoute, ([FromServices] IAuthenticationService authenticationService,
+            [FromBody] SignUpModel model) => authenticationService.RegisterUserAsync(model));
         
-        app.MapPost("/sign-in", ([FromServices] IUserService userService,
-            [FromBody] SignInModel model) => userService.LoginUserAsync(model));
+        app.MapPost(SignInRoute, ([FromServices] IAuthenticationService authenticationService,
+            [FromBody] SignInModel model) => authenticationService.LoginUserAsync(model));
     }
 }

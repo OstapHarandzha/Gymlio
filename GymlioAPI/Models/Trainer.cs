@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace GymlioAPI.Models;
@@ -21,7 +22,7 @@ public class Trainer
     [Required]
     [StringLength(255)]
     public string Email { get; set; }
-    
-    public List<PersonalTraining> PersonalTrainings { get; set; }
-    public List<GroupTraining> GroupTrainings { get; set; }
+
+    public ICollection<PersonalTraining> PersonalTrainings { get; set; } = new Collection<PersonalTraining>();
+    public ICollection<GroupTraining> GroupTrainings { get; set; } = new Collection<GroupTraining>();
 }

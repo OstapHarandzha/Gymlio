@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -19,6 +20,6 @@ public class Membership
     [MaxLength(2000)]
     public string Description { get; set; }
     
-    public List<Amenty> Amenties { get; set; } = new();
-    public List<User> Users { get; set; } = new();
+    public ICollection<Amenty> Amenties { get; set; } = new Collection<Amenty>();
+    public ICollection<User> Users { get; set; } = new Collection<User>();
 }

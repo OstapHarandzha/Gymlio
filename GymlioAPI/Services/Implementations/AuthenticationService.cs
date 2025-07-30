@@ -8,10 +8,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymlioAPI.Services.Implementations;
 
-public class UserService(
+public class AuthenticationService(
     UserManager<User> userManager,
-    IJwtService jwtService,
-    ApplicationDbContext dbContext) : IUserService
+    IJwtService jwtService) : IAuthenticationService
 {
     public async Task<AuthModel> RegisterUserAsync(SignUpModel model)
     {
@@ -37,7 +36,8 @@ public class UserService(
 
     public async Task<AuthModel> LoginUserAsync(SignInModel model)
     {
-        var user = await dbContext.Users.FirstOrDefaultAsync(u => u.UserName == model.Username);
+        var user = await userManager.FindByNameAsync(model.Username);
+        
         if (user == null)
             throw new SignInFailedException("User not found");
         

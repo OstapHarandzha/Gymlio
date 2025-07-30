@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace GymlioAPI.Models;
@@ -14,6 +15,6 @@ public class Amenty
     [Required]
     [MaxLength(2000)]
     public string Description { get; set; }
-    
-    public List<Membership> Memberships { get; set; } = new();
+
+    public ICollection<Membership> Memberships { get; set; } = new Collection<Membership>();
 }

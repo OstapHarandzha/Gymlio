@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 
@@ -22,7 +23,7 @@ public class User : IdentityUser
     public DateTime RegistrationDate { get; set; } = DateTime.UtcNow;
     
     //Navigation property
-    public List<Payment> Payments { get; set; } = new();
-    public List<Membership> Memberships { get; set; } = new();
-    public List<GroupTraining> GroupTrainings { get; set; } = new();
+    public ICollection<Payment> Payments { get; set; } = new Collection<Payment>();
+    public ICollection<Membership> Memberships { get; set; } = new Collection<Membership>();
+    public ICollection<GroupTraining> GroupTrainings { get; set; } = new Collection<GroupTraining>();
 }

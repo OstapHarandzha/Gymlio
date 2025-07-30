@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -18,7 +19,7 @@ public class GroupTraining
     [Column(TypeName = "decimal(10,2)")]
     public decimal Price { get; set; }
     
-    public List<User> Users { get; set; } = new();
+    public ICollection<User> Users { get; set; } = new Collection<User>();
     
     public int TrainerId { get; set; }
     [ForeignKey("TrainerId")]

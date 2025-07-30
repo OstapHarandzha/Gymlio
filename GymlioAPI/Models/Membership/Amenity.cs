@@ -1,7 +1,6 @@
 using System.Collections.ObjectModel;
-using System.ComponentModel.DataAnnotations;
 
-namespace GymlioAPI.Models;
+namespace GymlioAPI.Models.Membership;
 
 public class Amenity
 {

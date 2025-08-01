@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Mvc;
+
 namespace GymlioAPI.Extenstions;
 
 public static class ApiRoutes

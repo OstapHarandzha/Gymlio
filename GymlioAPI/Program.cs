@@ -32,6 +32,7 @@ public class Program
         
         app.MapAuthRoutes();
         app.MapApiRoutes();
+        app.MapMembershipRoutes();
 
         //5. Run the app
         app.Run();

@@ -24,17 +24,17 @@ public static class MembershipRoutes
         app.MapGet(MembershipRoute + "/{id}",
             async ([FromServices] IMembershipService membershipService,
                 CancellationToken ct,
-                [FromQuery] int membershipId) => await membershipService.GetByIdAsync(membershipId, ct));
+                [FromRoute] int id) => await membershipService.GetByIdAsync(id, ct));
 
         app.MapPut(MembershipRoute + "/{id}",
             async ([FromServices] IMembershipService membershipService,
                 CancellationToken ct,
                 [FromBody] UpdateMembershipDto updateMembershipDto,
-                [FromQuery] int membershipId) => await membershipService.UpdateById(membershipId, updateMembershipDto, ct));
+                [FromRoute] int id) => await membershipService.UpdateById(id, updateMembershipDto, ct)).RequireAuthorization();
 
         app.MapDelete(MembershipRoute + "/{id}",
             async ([FromServices] IMembershipService membershipService,
                 CancellationToken ct,
-                [FromQuery] int membershipId) => await membershipService.DeleteById(membershipId, ct));
+                [FromRoute] int id) => await membershipService.DeleteById(id, ct)).RequireAuthorization();
     }
 }

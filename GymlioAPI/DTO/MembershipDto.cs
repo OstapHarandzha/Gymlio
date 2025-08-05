@@ -2,6 +2,8 @@ namespace GymlioAPI.DTO;
 
 public class MembershipDto
 {
+    public int Id { get; set; }
+    
     public string MembershipName { get; set; }
 
     public decimal Price { get; set; }

@@ -9,21 +9,16 @@ namespace GymlioAPI.Services.Implementations;
 public class MembershipService(
     IMembershipRepository membershipRepository) : IMembershipService
 {
-    public async Task CreateMembershipAsync(MembershipDto membershipDto)
-    {
-        var membership = new Membership
-        {
-            MembershipName = membershipDto.MembershipName,
-            Price = membershipDto.Price,
-            AmountOfPersonalTrainingsPerWeek = membershipDto.AmountOfPersonalTrainingsPerWeek,
-            Description = membershipDto.Description
-        };
+    public async Task CreateMembershipAsync(MembershipDto membershipDto, CancellationToken ct) {
+        var membership = membershipDto.ToMembership();
         
-        await membershipRepository.CreateAsync(membership);
+        await membershipRepository.CreateAsync(membership, ct);
     }
 
-    public Task<IEnumerable<Membership>> GetAllMembershipsAsync()
+    public async Task<IEnumerable<MembershipDto>> GetMembershipsAsync(int pageNumber, int pageSize, CancellationToken ct)
     {
-        return membershipRepository.GetAllAsync();
+        var memberships = await membershipRepository.GetMembershipsAsync(pageNumber, pageSize, ct);
+        var membershipDtos = memberships.Select(m => m.ToMembershipDto());
+        return membershipDtos;
     }
 }

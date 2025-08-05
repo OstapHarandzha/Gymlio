@@ -10,10 +10,15 @@ public static class MembershipRoutes
     
     public static void MapMembershipRoutes(this WebApplication app)
     {
-        app.MapPost(MembershipRoute, ([FromServices] IMembershipService membershipService,
-            [FromBody] MembershipDto membershipDto) => membershipService.CreateMembershipAsync(membershipDto));
+        app.MapPost(MembershipRoute, 
+            async ([FromServices] IMembershipService membershipService, 
+                    [FromBody] MembershipDto membershipDto, 
+                    CancellationToken ct) => await membershipService.CreateMembershipAsync(membershipDto, ct)).RequireAuthorization();
         
-        app.MapGet(MembershipRoute, ([FromServices] IMembershipService membershipService)
-            => membershipService.GetAllMembershipsAsync());
+        app.MapGet(MembershipRoute, 
+            async ([FromServices] IMembershipService membershipService, 
+                    CancellationToken ct,
+                    [FromQuery] int pageNumber = 1, 
+                    [FromQuery] int pageSize = 10) => await membershipService.GetMembershipsAsync(pageNumber, pageSize, ct));
     }
 }

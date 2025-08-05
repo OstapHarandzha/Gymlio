@@ -1,0 +1,12 @@
+namespace GymlioAPI.DTO;
+
+public class CreateMembershipDto
+{
+    public string MembershipName { get; set; }
+
+    public decimal Price { get; set; }
+
+    public int AmountOfPersonalTrainingsPerWeek { get; set; }
+    
+    public string Description { get; set; }
+}

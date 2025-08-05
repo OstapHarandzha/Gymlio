@@ -27,4 +27,9 @@ public class MembershipRepository(
             .Take(pageSize)
             .ToListAsync(ct);
     }
+
+    public async Task<Membership?> GetByIdAsync(int id, CancellationToken ct)
+    {
+        return await dbContext.Memberships.FirstOrDefaultAsync(m => m.Id == id, ct);
+    }
 }

@@ -12,13 +12,18 @@ public static class MembershipRoutes
     {
         app.MapPost(MembershipRoute, 
             async ([FromServices] IMembershipService membershipService, 
-                    [FromBody] MembershipDto membershipDto, 
-                    CancellationToken ct) => await membershipService.CreateMembershipAsync(membershipDto, ct)).RequireAuthorization();
+                    [FromBody] CreateMembershipDto createMembershipDto, 
+                    CancellationToken ct) => await membershipService.CreateMembershipAsync(createMembershipDto, ct)).RequireAuthorization();
         
         app.MapGet(MembershipRoute, 
             async ([FromServices] IMembershipService membershipService, 
                     CancellationToken ct,
                     [FromQuery] int pageNumber = 1, 
                     [FromQuery] int pageSize = 10) => await membershipService.GetMembershipsAsync(pageNumber, pageSize, ct));
+
+        app.MapGet(MembershipRoute + "/{id}",
+            async ([FromServices] IMembershipService membershipService,
+                CancellationToken ct,
+                [FromQuery] int membershipId) => await membershipService.GetByIdAsync(membershipId, ct));
     }
 }

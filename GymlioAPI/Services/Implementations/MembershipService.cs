@@ -1,4 +1,5 @@
 using GymlioAPI.DTO;
+using GymlioAPI.Exceptions;
 using GymlioAPI.Models.Membership;
 using GymlioAPI.Repositories.Abstractions;
 using GymlioAPI.Repositories.Implementations;
@@ -9,8 +10,8 @@ namespace GymlioAPI.Services.Implementations;
 public class MembershipService(
     IMembershipRepository membershipRepository) : IMembershipService
 {
-    public async Task CreateMembershipAsync(MembershipDto membershipDto, CancellationToken ct) {
-        var membership = membershipDto.ToMembership();
+    public async Task CreateMembershipAsync(CreateMembershipDto createMembershipDto, CancellationToken ct) {
+        var membership = createMembershipDto.ToMembership();
         
         await membershipRepository.CreateAsync(membership, ct);
     }
@@ -20,5 +21,15 @@ public class MembershipService(
         var memberships = await membershipRepository.GetMembershipsAsync(pageNumber, pageSize, ct);
         var membershipDtos = memberships.Select(m => m.ToMembershipDto());
         return membershipDtos;
+    }
+
+    public async Task<MembershipDto> GetByIdAsync(int id, CancellationToken ct)
+    {
+        var membership = await membershipRepository.GetByIdAsync(id, ct);
+        if (membership == null)
+            throw new NotFoundException("Membership not found");
+
+        var membershipDto = membership.ToMembershipDto();
+        return membershipDto;
     }
 }

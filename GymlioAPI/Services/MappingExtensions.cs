@@ -5,11 +5,10 @@ namespace GymlioAPI.Services;
 
 public static class MappingExtensions
 {
-    public static Membership ToMembership(this MembershipDto membershipDto)
+    public static Membership ToMembership(this CreateMembershipDto membershipDto)
     {
         return new Membership
         {
-            Id = membershipDto.Id,
             MembershipName = membershipDto.MembershipName,
             Price = membershipDto.Price,
             AmountOfPersonalTrainingsPerWeek = membershipDto.AmountOfPersonalTrainingsPerWeek,

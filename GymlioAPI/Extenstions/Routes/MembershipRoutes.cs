@@ -25,5 +25,16 @@ public static class MembershipRoutes
             async ([FromServices] IMembershipService membershipService,
                 CancellationToken ct,
                 [FromQuery] int membershipId) => await membershipService.GetByIdAsync(membershipId, ct));
+
+        app.MapPut(MembershipRoute + "/{id}",
+            async ([FromServices] IMembershipService membershipService,
+                CancellationToken ct,
+                [FromBody] UpdateMembershipDto updateMembershipDto,
+                [FromQuery] int membershipId) => await membershipService.UpdateById(membershipId, updateMembershipDto, ct));
+
+        app.MapDelete(MembershipRoute + "/{id}",
+            async ([FromServices] IMembershipService membershipService,
+                CancellationToken ct,
+                [FromQuery] int membershipId) => await membershipService.DeleteById(membershipId, ct));
     }
 }

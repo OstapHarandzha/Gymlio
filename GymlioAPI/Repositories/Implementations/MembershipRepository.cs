@@ -32,4 +32,14 @@ public class MembershipRepository(
     {
         return await dbContext.Memberships.FirstOrDefaultAsync(m => m.Id == id, ct);
     }
+
+    public void Delete(Membership membership)
+    {
+        dbContext.Memberships.Remove(membership);
+    }
+
+    public async Task SaveChangesAsync()
+    {
+        await dbContext.SaveChangesAsync();
+    }
 }

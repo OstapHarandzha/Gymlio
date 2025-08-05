@@ -30,7 +30,7 @@ public static class PersistanceExtensions
             options.Password.RequiredUniqueChars = 1;
 
             // Lockout settings.
-            options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+            options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(480);
             options.Lockout.MaxFailedAccessAttempts = 5;
             options.Lockout.AllowedForNewUsers = true;
 

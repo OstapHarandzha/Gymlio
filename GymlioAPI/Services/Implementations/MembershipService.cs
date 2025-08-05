@@ -32,4 +32,27 @@ public class MembershipService(
         var membershipDto = membership.ToMembershipDto();
         return membershipDto;
     }
+
+    public async Task UpdateById(int id, UpdateMembershipDto updateMembershipDto, CancellationToken ct)
+    {
+        var currentMembership = await membershipRepository.GetByIdAsync(id, ct);
+        if (currentMembership == null)
+            throw new NotFoundException("Membership not found");
+
+        var newMembership = updateMembershipDto.ToMembership();
+        currentMembership.UpdateMembership(newMembership);
+
+        await membershipRepository.SaveChangesAsync();
+    }
+
+    public async Task DeleteById(int id, CancellationToken ct)
+    {
+        var membership = await membershipRepository.GetByIdAsync(id, ct);
+        if (membership == null)
+            throw new NotFoundException("Membership not found");
+
+        membershipRepository.Delete(membership);
+        
+        await membershipRepository.SaveChangesAsync();
+    }
 }

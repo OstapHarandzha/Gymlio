@@ -1,4 +1,5 @@
 using GymlioAPI.Extenstions;
+using GymlioAPI.Extenstions.Routes;
 
 namespace GymlioAPI;
 

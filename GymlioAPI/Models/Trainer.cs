@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.ComponentModel.DataAnnotations;
 using GymlioAPI.Models.Trainings;
 
 namespace GymlioAPI.Models;

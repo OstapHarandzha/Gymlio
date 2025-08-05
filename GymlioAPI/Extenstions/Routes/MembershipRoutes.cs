@@ -2,7 +2,7 @@ using GymlioAPI.DTO;
 using GymlioAPI.Services.Abstractions;
 using Microsoft.AspNetCore.Mvc;
 
-namespace GymlioAPI.Extenstions;
+namespace GymlioAPI.Extenstions.Routes;
 
 public static class MembershipRoutes
 {

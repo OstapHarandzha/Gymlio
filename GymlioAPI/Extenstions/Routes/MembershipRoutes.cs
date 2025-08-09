@@ -35,6 +35,6 @@ public static class MembershipRoutes
         app.MapDelete(MembershipRoute + "/{id}",
             async ([FromServices] IMembershipService membershipService,
                 CancellationToken ct,
-                [FromRoute] int id) => await membershipService.DeleteById(id, ct)).RequireAuthorization();
+                [FromRoute] int id) => await membershipService.DeleteById(id, ct));
     }
 }

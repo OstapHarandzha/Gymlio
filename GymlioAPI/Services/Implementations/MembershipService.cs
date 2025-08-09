@@ -37,7 +37,7 @@ public class MembershipService(
     {
         var currentMembership = await membershipRepository.GetByIdAsync(id, ct);
         if (currentMembership == null)
-            throw new NotFoundException("Membership not found");
+            throw new NotFoundException($"Membership not found. Id: {id}. Requested at: {DateTime.UtcNow}");
 
         var newMembership = updateMembershipDto.ToMembership();
         currentMembership.UpdateMembership(newMembership);
@@ -49,7 +49,7 @@ public class MembershipService(
     {
         var membership = await membershipRepository.GetByIdAsync(id, ct);
         if (membership == null)
-            throw new NotFoundException("Membership not found");
+            throw new NotFoundException($"Membership not found. Id: {id}. Requested at: {DateTime.UtcNow}");
 
         membershipRepository.Delete(membership);
         

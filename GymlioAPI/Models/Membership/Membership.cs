@@ -14,6 +14,6 @@ public class Membership
     
     public string Description { get; set; }
     
-    public ICollection<Amenity> Amenties { get; set; } = new Collection<Amenity>();
+    public ICollection<Amenity> Amenities { get; set; } = new Collection<Amenity>();
     public ICollection<User> Users { get; set; } = new Collection<User>();
 }

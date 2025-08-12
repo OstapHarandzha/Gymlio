@@ -13,17 +13,17 @@ namespace GymlioAPI.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Amenties",
+                name: "Amenities",
                 columns: table => new
                 {
-                    AmentyId = table.Column<int>(type: "integer", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     Description = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Amenties", x => x.AmentyId);
+                    table.PrimaryKey("PK_Amenities", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -74,22 +74,24 @@ namespace GymlioAPI.Migrations
                 name: "Equipment",
                 columns: table => new
                 {
-                    EquipmentId = table.Column<int>(type: "integer", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Name = table.Column<string>(type: "text", nullable: false),
+                    Name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     MaxWeight = table.Column<decimal>(type: "numeric(10,2)", nullable: false),
                     BuyDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     WarrantyInMonths = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Equipment", x => x.EquipmentId);
+                    table.PrimaryKey("PK_Equipment", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Memberships",
                 columns: table => new
                 {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     MembershipName = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     Price = table.Column<decimal>(type: "numeric(10,2)", nullable: false),
                     AmountOfPersonalTrainingsPerWeek = table.Column<int>(type: "integer", nullable: false),
@@ -97,23 +99,23 @@ namespace GymlioAPI.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Memberships", x => x.MembershipName);
+                    table.PrimaryKey("PK_Memberships", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Trainers",
                 columns: table => new
                 {
-                    TrainerId = table.Column<int>(type: "integer", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    YearsofExperience = table.Column<int>(type: "integer", nullable: false),
                     FirstName = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     LastName = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    YearsofExperience = table.Column<int>(type: "integer", nullable: false),
                     Email = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Trainers", x => x.TrainerId);
+                    table.PrimaryKey("PK_Trainers", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -226,7 +228,7 @@ namespace GymlioAPI.Migrations
                 name: "Payments",
                 columns: table => new
                 {
-                    PaymentId = table.Column<int>(type: "integer", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     PaymentDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     Amount = table.Column<decimal>(type: "numeric(10,2)", nullable: false),
@@ -235,7 +237,7 @@ namespace GymlioAPI.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Payments", x => x.PaymentId);
+                    table.PrimaryKey("PK_Payments", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Payments_AspNetUsers_UserId",
                         column: x => x.UserId,
@@ -245,26 +247,26 @@ namespace GymlioAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "AmentyMembership",
+                name: "AmenityMembership",
                 columns: table => new
                 {
-                    AmentiesAmentyId = table.Column<int>(type: "integer", nullable: false),
-                    MembershipsMembershipName = table.Column<string>(type: "character varying(255)", nullable: false)
+                    AmenitiesId = table.Column<int>(type: "integer", nullable: false),
+                    MembershipsId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_AmentyMembership", x => new { x.AmentiesAmentyId, x.MembershipsMembershipName });
+                    table.PrimaryKey("PK_AmenityMembership", x => new { x.AmenitiesId, x.MembershipsId });
                     table.ForeignKey(
-                        name: "FK_AmentyMembership_Amenties_AmentiesAmentyId",
-                        column: x => x.AmentiesAmentyId,
-                        principalTable: "Amenties",
-                        principalColumn: "AmentyId",
+                        name: "FK_AmenityMembership_Amenities_AmenitiesId",
+                        column: x => x.AmenitiesId,
+                        principalTable: "Amenities",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_AmentyMembership_Memberships_MembershipsMembershipName",
-                        column: x => x.MembershipsMembershipName,
+                        name: "FK_AmenityMembership_Memberships_MembershipsId",
+                        column: x => x.MembershipsId,
                         principalTable: "Memberships",
-                        principalColumn: "MembershipName",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -272,12 +274,12 @@ namespace GymlioAPI.Migrations
                 name: "MembershipUser",
                 columns: table => new
                 {
-                    MembershipsMembershipName = table.Column<string>(type: "character varying(255)", nullable: false),
+                    MembershipsId = table.Column<int>(type: "integer", nullable: false),
                     UsersId = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MembershipUser", x => new { x.MembershipsMembershipName, x.UsersId });
+                    table.PrimaryKey("PK_MembershipUser", x => new { x.MembershipsId, x.UsersId });
                     table.ForeignKey(
                         name: "FK_MembershipUser_AspNetUsers_UsersId",
                         column: x => x.UsersId,
@@ -285,10 +287,10 @@ namespace GymlioAPI.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_MembershipUser_Memberships_MembershipsMembershipName",
-                        column: x => x.MembershipsMembershipName,
+                        name: "FK_MembershipUser_Memberships_MembershipsId",
+                        column: x => x.MembershipsId,
                         principalTable: "Memberships",
-                        principalColumn: "MembershipName",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -296,21 +298,21 @@ namespace GymlioAPI.Migrations
                 name: "GroupTrainings",
                 columns: table => new
                 {
-                    GroupTrainingId = table.Column<int>(type: "integer", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    GroupTrainingName = table.Column<string>(type: "text", nullable: false),
+                    GroupTrainingName = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     LimitOfPeople = table.Column<int>(type: "integer", nullable: false),
                     Price = table.Column<decimal>(type: "numeric(10,2)", nullable: false),
                     TrainerId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_GroupTrainings", x => x.GroupTrainingId);
+                    table.PrimaryKey("PK_GroupTrainings", x => x.Id);
                     table.ForeignKey(
                         name: "FK_GroupTrainings_Trainers_TrainerId",
                         column: x => x.TrainerId,
                         principalTable: "Trainers",
-                        principalColumn: "TrainerId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -318,7 +320,7 @@ namespace GymlioAPI.Migrations
                 name: "PersonalTrainings",
                 columns: table => new
                 {
-                    PersonalTrainingId = table.Column<int>(type: "integer", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     DurationInMinutes = table.Column<int>(type: "integer", nullable: false),
                     TotalPrice = table.Column<decimal>(type: "numeric(10,2)", nullable: false),
@@ -327,7 +329,7 @@ namespace GymlioAPI.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PersonalTrainings", x => x.PersonalTrainingId);
+                    table.PrimaryKey("PK_PersonalTrainings", x => x.Id);
                     table.ForeignKey(
                         name: "FK_PersonalTrainings_AspNetUsers_UserId",
                         column: x => x.UserId,
@@ -338,7 +340,7 @@ namespace GymlioAPI.Migrations
                         name: "FK_PersonalTrainings_Trainers_TrainerId",
                         column: x => x.TrainerId,
                         principalTable: "Trainers",
-                        principalColumn: "TrainerId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -346,12 +348,12 @@ namespace GymlioAPI.Migrations
                 name: "GroupTrainingUser",
                 columns: table => new
                 {
-                    GroupTrainingsGroupTrainingId = table.Column<int>(type: "integer", nullable: false),
+                    GroupTrainingsId = table.Column<int>(type: "integer", nullable: false),
                     UsersId = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_GroupTrainingUser", x => new { x.GroupTrainingsGroupTrainingId, x.UsersId });
+                    table.PrimaryKey("PK_GroupTrainingUser", x => new { x.GroupTrainingsId, x.UsersId });
                     table.ForeignKey(
                         name: "FK_GroupTrainingUser_AspNetUsers_UsersId",
                         column: x => x.UsersId,
@@ -359,17 +361,17 @@ namespace GymlioAPI.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_GroupTrainingUser_GroupTrainings_GroupTrainingsGroupTrainin~",
-                        column: x => x.GroupTrainingsGroupTrainingId,
+                        name: "FK_GroupTrainingUser_GroupTrainings_GroupTrainingsId",
+                        column: x => x.GroupTrainingsId,
                         principalTable: "GroupTrainings",
-                        principalColumn: "GroupTrainingId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_AmentyMembership_MembershipsMembershipName",
-                table: "AmentyMembership",
-                column: "MembershipsMembershipName");
+                name: "IX_AmenityMembership_MembershipsId",
+                table: "AmenityMembership",
+                column: "MembershipsId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -443,7 +445,7 @@ namespace GymlioAPI.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "AmentyMembership");
+                name: "AmenityMembership");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoleClaims");
@@ -476,7 +478,7 @@ namespace GymlioAPI.Migrations
                 name: "PersonalTrainings");
 
             migrationBuilder.DropTable(
-                name: "Amenties");
+                name: "Amenities");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");

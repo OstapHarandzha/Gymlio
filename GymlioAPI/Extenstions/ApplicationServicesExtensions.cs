@@ -1,3 +1,5 @@
+using GymlioAPI.Repositories.Abstractions;
+using GymlioAPI.Repositories.Implementations;
 using GymlioAPI.Services.Abstractions;
 using GymlioAPI.Services.Implementations;
 
@@ -9,6 +11,8 @@ public static class ApplicationServicesExtensions
     {
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IJwtService, JwtService>();
+        services.AddScoped<IMembershipRepository, MembershipRepository>();
+        services.AddScoped<IMembershipService, MembershipService>();
         
         return services;
     }

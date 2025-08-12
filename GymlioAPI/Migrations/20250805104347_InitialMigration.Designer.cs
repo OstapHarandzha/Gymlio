@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace GymlioAPI.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250729164104_InitialMigration")]
+    [Migration("20250805104347_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />
@@ -25,66 +25,43 @@ namespace GymlioAPI.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("AmentyMembership", b =>
+            modelBuilder.Entity("AmenityMembership", b =>
                 {
-                    b.Property<int>("AmentiesAmentyId")
+                    b.Property<int>("AmenitiesId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("MembershipsMembershipName")
-                        .HasColumnType("character varying(255)");
+                    b.Property<int>("MembershipsId")
+                        .HasColumnType("integer");
 
-                    b.HasKey("AmentiesAmentyId", "MembershipsMembershipName");
+                    b.HasKey("AmenitiesId", "MembershipsId");
 
-                    b.HasIndex("MembershipsMembershipName");
+                    b.HasIndex("MembershipsId");
 
-                    b.ToTable("AmentyMembership");
+                    b.ToTable("AmenityMembership");
                 });
 
             modelBuilder.Entity("GroupTrainingUser", b =>
                 {
-                    b.Property<int>("GroupTrainingsGroupTrainingId")
+                    b.Property<int>("GroupTrainingsId")
                         .HasColumnType("integer");
 
                     b.Property<string>("UsersId")
                         .HasColumnType("text");
 
-                    b.HasKey("GroupTrainingsGroupTrainingId", "UsersId");
+                    b.HasKey("GroupTrainingsId", "UsersId");
 
                     b.HasIndex("UsersId");
 
                     b.ToTable("GroupTrainingUser");
                 });
 
-            modelBuilder.Entity("GymlioAPI.Models.Amenty", b =>
-                {
-                    b.Property<int>("AmentyId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("AmentyId"));
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.HasKey("AmentyId");
-
-                    b.ToTable("Amenties");
-                });
-
             modelBuilder.Entity("GymlioAPI.Models.Equipment", b =>
                 {
-                    b.Property<int>("EquipmentId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("EquipmentId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("BuyDate")
                         .HasColumnType("timestamp with time zone");
@@ -94,49 +71,47 @@ namespace GymlioAPI.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
                     b.Property<int>("WarrantyInMonths")
                         .HasColumnType("integer");
 
-                    b.HasKey("EquipmentId");
+                    b.HasKey("Id");
 
                     b.ToTable("Equipment");
                 });
 
-            modelBuilder.Entity("GymlioAPI.Models.GroupTraining", b =>
+            modelBuilder.Entity("GymlioAPI.Models.Membership.Amenity", b =>
                 {
-                    b.Property<int>("GroupTrainingId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("GroupTrainingId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("GroupTrainingName")
+                    b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
 
-                    b.Property<int>("LimitOfPeople")
-                        .HasColumnType("integer");
-
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(10,2)");
-
-                    b.Property<int>("TrainerId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("GroupTrainingId");
-
-                    b.HasIndex("TrainerId");
-
-                    b.ToTable("GroupTrainings");
-                });
-
-            modelBuilder.Entity("GymlioAPI.Models.Membership", b =>
-                {
-                    b.Property<string>("MembershipName")
+                    b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Amenities");
+                });
+
+            modelBuilder.Entity("GymlioAPI.Models.Membership.Membership", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("AmountOfPersonalTrainingsPerWeek")
                         .HasColumnType("integer");
@@ -146,21 +121,26 @@ namespace GymlioAPI.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
 
+                    b.Property<string>("MembershipName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(10,2)");
 
-                    b.HasKey("MembershipName");
+                    b.HasKey("Id");
 
                     b.ToTable("Memberships");
                 });
 
             modelBuilder.Entity("GymlioAPI.Models.Payment", b =>
                 {
-                    b.Property<int>("PaymentId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("PaymentId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(10,2)");
@@ -177,50 +157,20 @@ namespace GymlioAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.HasKey("PaymentId");
+                    b.HasKey("Id");
 
                     b.HasIndex("UserId");
 
                     b.ToTable("Payments");
                 });
 
-            modelBuilder.Entity("GymlioAPI.Models.PersonalTraining", b =>
-                {
-                    b.Property<int>("PersonalTrainingId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("PersonalTrainingId"));
-
-                    b.Property<int>("DurationInMinutes")
-                        .HasColumnType("integer");
-
-                    b.Property<decimal>("TotalPrice")
-                        .HasColumnType("decimal(10,2)");
-
-                    b.Property<int>("TrainerId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("PersonalTrainingId");
-
-                    b.HasIndex("TrainerId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("PersonalTrainings");
-                });
-
             modelBuilder.Entity("GymlioAPI.Models.Trainer", b =>
                 {
-                    b.Property<int>("TrainerId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("TrainerId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -240,9 +190,68 @@ namespace GymlioAPI.Migrations
                     b.Property<int>("YearsofExperience")
                         .HasColumnType("integer");
 
-                    b.HasKey("TrainerId");
+                    b.HasKey("Id");
 
                     b.ToTable("Trainers");
+                });
+
+            modelBuilder.Entity("GymlioAPI.Models.Trainings.GroupTraining", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("GroupTrainingName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<int>("LimitOfPeople")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("TrainerId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrainerId");
+
+                    b.ToTable("GroupTrainings");
+                });
+
+            modelBuilder.Entity("GymlioAPI.Models.Trainings.PersonalTraining", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DurationInMinutes")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("TrainerId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrainerId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PersonalTrainings");
                 });
 
             modelBuilder.Entity("GymlioAPI.Models.User", b =>
@@ -331,13 +340,13 @@ namespace GymlioAPI.Migrations
 
             modelBuilder.Entity("MembershipUser", b =>
                 {
-                    b.Property<string>("MembershipsMembershipName")
-                        .HasColumnType("character varying(255)");
+                    b.Property<int>("MembershipsId")
+                        .HasColumnType("integer");
 
                     b.Property<string>("UsersId")
                         .HasColumnType("text");
 
-                    b.HasKey("MembershipsMembershipName", "UsersId");
+                    b.HasKey("MembershipsId", "UsersId");
 
                     b.HasIndex("UsersId");
 
@@ -476,26 +485,26 @@ namespace GymlioAPI.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("AmentyMembership", b =>
+            modelBuilder.Entity("AmenityMembership", b =>
                 {
-                    b.HasOne("GymlioAPI.Models.Amenty", null)
+                    b.HasOne("GymlioAPI.Models.Membership.Amenity", null)
                         .WithMany()
-                        .HasForeignKey("AmentiesAmentyId")
+                        .HasForeignKey("AmenitiesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GymlioAPI.Models.Membership", null)
+                    b.HasOne("GymlioAPI.Models.Membership.Membership", null)
                         .WithMany()
-                        .HasForeignKey("MembershipsMembershipName")
+                        .HasForeignKey("MembershipsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
             modelBuilder.Entity("GroupTrainingUser", b =>
                 {
-                    b.HasOne("GymlioAPI.Models.GroupTraining", null)
+                    b.HasOne("GymlioAPI.Models.Trainings.GroupTraining", null)
                         .WithMany()
-                        .HasForeignKey("GroupTrainingsGroupTrainingId")
+                        .HasForeignKey("GroupTrainingsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -504,17 +513,6 @@ namespace GymlioAPI.Migrations
                         .HasForeignKey("UsersId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("GymlioAPI.Models.GroupTraining", b =>
-                {
-                    b.HasOne("GymlioAPI.Models.Trainer", "Trainer")
-                        .WithMany("GroupTrainings")
-                        .HasForeignKey("TrainerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Trainer");
                 });
 
             modelBuilder.Entity("GymlioAPI.Models.Payment", b =>
@@ -528,7 +526,18 @@ namespace GymlioAPI.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("GymlioAPI.Models.PersonalTraining", b =>
+            modelBuilder.Entity("GymlioAPI.Models.Trainings.GroupTraining", b =>
+                {
+                    b.HasOne("GymlioAPI.Models.Trainer", "Trainer")
+                        .WithMany("GroupTrainings")
+                        .HasForeignKey("TrainerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Trainer");
+                });
+
+            modelBuilder.Entity("GymlioAPI.Models.Trainings.PersonalTraining", b =>
                 {
                     b.HasOne("GymlioAPI.Models.Trainer", "Trainer")
                         .WithMany("PersonalTrainings")
@@ -549,9 +558,9 @@ namespace GymlioAPI.Migrations
 
             modelBuilder.Entity("MembershipUser", b =>
                 {
-                    b.HasOne("GymlioAPI.Models.Membership", null)
+                    b.HasOne("GymlioAPI.Models.Membership.Membership", null)
                         .WithMany()
-                        .HasForeignKey("MembershipsMembershipName")
+                        .HasForeignKey("MembershipsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

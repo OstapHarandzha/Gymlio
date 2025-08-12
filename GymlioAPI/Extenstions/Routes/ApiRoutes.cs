@@ -1,4 +1,4 @@
-namespace GymlioAPI.Extenstions;
+namespace GymlioAPI.Extenstions.Routes;
 
 public static class ApiRoutes
 {

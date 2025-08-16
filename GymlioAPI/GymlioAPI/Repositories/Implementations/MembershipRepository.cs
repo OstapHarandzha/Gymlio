@@ -38,8 +38,8 @@ public class MembershipRepository(
         dbContext.Memberships.Remove(membership);
     }
 
-    public async Task SaveChangesAsync()
+    public async Task SaveChangesAsync(CancellationToken ct)
     {
-        await dbContext.SaveChangesAsync();
+        await dbContext.SaveChangesAsync(ct);
     }
 }

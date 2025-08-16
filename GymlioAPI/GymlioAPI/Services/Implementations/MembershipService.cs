@@ -19,6 +19,10 @@ public class MembershipService(
     public async Task<IEnumerable<MembershipDto>> GetMembershipsAsync(int pageNumber, int pageSize, CancellationToken ct)
     {
         var memberships = await membershipRepository.GetMembershipsAsync(pageNumber, pageSize, ct);
+        if (memberships == null)
+        {
+            return Enumerable.Empty<MembershipDto>();
+        }
         var membershipDtos = memberships.Select(m => m.ToMembershipDto());
         return membershipDtos;
     }
@@ -27,7 +31,7 @@ public class MembershipService(
     {
         var membership = await membershipRepository.GetByIdAsync(id, ct);
         if (membership == null)
-            throw new NotFoundException("Membership not found");
+            throw new NotFoundException($"Membership not found. Id: {id}. Requested at: {DateTime.UtcNow}");
 
         var membershipDto = membership.ToMembershipDto();
         return membershipDto;
@@ -42,7 +46,7 @@ public class MembershipService(
         var newMembership = updateMembershipDto.ToMembership();
         currentMembership.UpdateMembership(newMembership);
 
-        await membershipRepository.SaveChangesAsync();
+        await membershipRepository.SaveChangesAsync(ct);
     }
 
     public async Task DeleteById(int id, CancellationToken ct)
@@ -53,6 +57,6 @@ public class MembershipService(
 
         membershipRepository.Delete(membership);
         
-        await membershipRepository.SaveChangesAsync();
+        await membershipRepository.SaveChangesAsync(ct);
     }
 }

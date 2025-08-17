@@ -21,11 +21,7 @@ public class JwtServiceTests
     public void GenerateJwtToken_ValidInputs_ReturnsValidToken()
     {
         // Arrange
-        var jwtOptions = CreateJwtOptions();
-        var optionsMock = Substitute.For<IOptions<JwtOptions>>();
-        optionsMock.Value.Returns(jwtOptions);
-
-        var jwtService = new JwtService(optionsMock);
+        var jwtService = new JwtService(CreateMockedJwtOptions());
 
         // Act
         var token = jwtService.GenerateJwtToken(UserId, Username);
@@ -50,11 +46,7 @@ public class JwtServiceTests
     public void GenerateJwtToken_MultipleCallsWithSameInputs_ReturnsValidTokens()
     {
         // Arrange
-        var jwtOptions = CreateJwtOptions();
-        var optionsMock = Substitute.For<IOptions<JwtOptions>>();
-        optionsMock.Value.Returns(jwtOptions);
-
-        var jwtService = new JwtService(optionsMock);
+        var jwtService = new JwtService(CreateMockedJwtOptions());
 
         // Act
         var token1 = jwtService.GenerateJwtToken(UserId, Username);
@@ -81,11 +73,7 @@ public class JwtServiceTests
     public void GenerateJwtToken_NullUserId_ThrowsNullReferenceException()
     {
         // Arrange
-        var jwtOptions = CreateJwtOptions();
-        var optionsMock = Substitute.For<IOptions<JwtOptions>>();
-        optionsMock.Value.Returns(jwtOptions);
-
-        var jwtService = new JwtService(optionsMock);
+        var jwtService = new JwtService(CreateMockedJwtOptions());
 
         // Act & Assert
         Assert.Throws<NullReferenceException>(() => jwtService.GenerateJwtToken(null!, Username));
@@ -95,11 +83,7 @@ public class JwtServiceTests
     public void GenerateJwtToken_NullUsername_ThrowsArgumentNullException()
     {
         // Arrange
-        var jwtOptions = CreateJwtOptions();
-        var optionsMock = Substitute.For<IOptions<JwtOptions>>();
-        optionsMock.Value.Returns(jwtOptions);
-
-        var jwtService = new JwtService(optionsMock);
+        var jwtService = new JwtService(CreateMockedJwtOptions());
 
         // Act & Assert
         Assert.Throws<ArgumentNullException>(() => jwtService.GenerateJwtToken(UserId, null!));
@@ -109,7 +93,6 @@ public class JwtServiceTests
     public void GenerateJwtToken_DifferentJwtOptions_ProducesDifferentTokens()
     {
         // Arrange
-        var jwtOptions1 = CreateJwtOptions();
         var jwtOptions2 = new JwtOptions
         {
             Issuer = "DifferentIssuer",
@@ -117,14 +100,8 @@ public class JwtServiceTests
             Key = "DifferentVeryLongSecretKeyForTestingPurposesOnly123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ9876543210"
         };
 
-        var optionsMock1 = Substitute.For<IOptions<JwtOptions>>();
-        optionsMock1.Value.Returns(jwtOptions1);
-        
-        var optionsMock2 = Substitute.For<IOptions<JwtOptions>>();
-        optionsMock2.Value.Returns(jwtOptions2);
-
-        var jwtService1 = new JwtService(optionsMock1);
-        var jwtService2 = new JwtService(optionsMock2);
+        var jwtService1 = new JwtService(CreateMockedJwtOptions());
+        var jwtService2 = new JwtService(CreateMockedJwtOptions(jwtOptions2));
 
         // Act
         var token1 = jwtService1.GenerateJwtToken(UserId, Username);
@@ -139,20 +116,31 @@ public class JwtServiceTests
         var jsonToken1 = tokenHandler.ReadJwtToken(token1);
         var jsonToken2 = tokenHandler.ReadJwtToken(token2);
 
-        Assert.Equal(jwtOptions1.Issuer, jsonToken1.Issuer);
+        Assert.Equal(TestIssuer, jsonToken1.Issuer);
         Assert.Equal(jwtOptions2.Issuer, jsonToken2.Issuer);
-        Assert.Contains(jwtOptions1.Audience, jsonToken1.Audiences);
+        Assert.Contains(TestAudience, jsonToken1.Audiences);
         Assert.Contains(jwtOptions2.Audience, jsonToken2.Audiences);
     }
 
-    private static JwtOptions CreateJwtOptions()
+    private static IOptions<JwtOptions> CreateMockedJwtOptions()
     {
-        return new JwtOptions
+        var jwtOptions = new JwtOptions
         {
             Issuer = TestIssuer,
             Audience = TestAudience,
             Key = TestKey
         };
+        
+        var optionsMock = Substitute.For<IOptions<JwtOptions>>();
+        optionsMock.Value.Returns(jwtOptions);
+        return optionsMock;
+    }
+
+    private static IOptions<JwtOptions> CreateMockedJwtOptions(JwtOptions customOptions)
+    {
+        var optionsMock = Substitute.For<IOptions<JwtOptions>>();
+        optionsMock.Value.Returns(customOptions);
+        return optionsMock;
     }
 
     private static bool IsValidJwtFormat(string token)

@@ -1,6 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymlioAPI", "GymlioAPI.csproj", "{7A3632CE-F00D-46B7-A01C-90F1C4DE6EB0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymlioAPI", "GymlioAPI\GymlioAPI.csproj", "{7A3632CE-F00D-46B7-A01C-90F1C4DE6EB0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymlioAPI.Tests", "GymlioAPI.Tests\GymlioAPI.Tests.csproj", "{701C2FA0-BACF-465A-9B1D-F3320BE771BF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,5 +14,9 @@ Global
 		{7A3632CE-F00D-46B7-A01C-90F1C4DE6EB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7A3632CE-F00D-46B7-A01C-90F1C4DE6EB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7A3632CE-F00D-46B7-A01C-90F1C4DE6EB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{701C2FA0-BACF-465A-9B1D-F3320BE771BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{701C2FA0-BACF-465A-9B1D-F3320BE771BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{701C2FA0-BACF-465A-9B1D-F3320BE771BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{701C2FA0-BACF-465A-9B1D-F3320BE771BF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

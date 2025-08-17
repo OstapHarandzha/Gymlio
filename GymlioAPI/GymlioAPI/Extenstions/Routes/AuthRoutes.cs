@@ -12,9 +12,9 @@ public static class AuthRoutes
     public static void MapAuthRoutes(this WebApplication app)
     {
         app.MapPost(SignUpRoute, ([FromServices] IAuthenticationService authenticationService,
-            [FromBody] SignUpModel model) => authenticationService.RegisterUserAsync(model));
+            [FromBody] SignUpModel model, CancellationToken ct) => authenticationService.RegisterUserAsync(model, ct));
         
         app.MapPost(SignInRoute, ([FromServices] IAuthenticationService authenticationService,
-            [FromBody] SignInModel model) => authenticationService.LoginUserAsync(model));
+            [FromBody] SignInModel model, CancellationToken ct) => authenticationService.LoginUserAsync(model, ct));
     }
 }

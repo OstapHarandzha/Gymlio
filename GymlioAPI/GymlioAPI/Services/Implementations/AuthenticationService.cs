@@ -12,7 +12,7 @@ public class AuthenticationService(
     UserManager<User> userManager,
     IJwtService jwtService) : IAuthenticationService
 {
-    public async Task<AuthModel> RegisterUserAsync(SignUpModel model)
+    public async Task<AuthModel> RegisterUserAsync(SignUpModel model, CancellationToken ct)
     {
         var user = new User
         {
@@ -26,7 +26,7 @@ public class AuthenticationService(
         var result = await userManager.CreateAsync(user, model.Password);
         
         if (!result.Succeeded) 
-            throw new SignUpFailedException("Registration failed");
+            throw new SignUpFailedException($"Registration failed. Id: {user.Id}. Requested at: {DateTime.UtcNow}");
 
         return new AuthModel
         {
@@ -34,16 +34,16 @@ public class AuthenticationService(
         };
     }
 
-    public async Task<AuthModel> LoginUserAsync(SignInModel model)
+    public async Task<AuthModel> LoginUserAsync(SignInModel model, CancellationToken ct)
     {
         var user = await userManager.FindByNameAsync(model.Username);
         
         if (user == null)
-            throw new SignInFailedException("User not found");
+            throw new SignInFailedException($"User not found. Username: {model.Username}. Requested at: {DateTime.UtcNow}");
         
         var isPasswordValid = await userManager.CheckPasswordAsync(user, model.Password);
         if (!isPasswordValid)
-            throw new SignInFailedException("Invalid password");
+            throw new SignInFailedException($"Invalid password. Id: {user.Id}. Requested at: {DateTime.UtcNow}");
 
         return new AuthModel
         {

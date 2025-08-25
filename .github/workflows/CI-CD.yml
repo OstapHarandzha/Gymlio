@@ -1,0 +1,27 @@
+name: CI/CD Pipeline for Gymlio App
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+
+  test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    # Checks-out repository under $GITHUB_WORKSPACE, so job can access it
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    # Install the .NET Core workload
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.x'
+
+    # Execute all unit tests in the solution
+    - name: Execute unit tests
+      run: dotnet test

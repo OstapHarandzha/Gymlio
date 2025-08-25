@@ -46,7 +46,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
-          file: GymlioAPI/GymlioAPI/Dockerfile
+          file: ./GymlioAPI/GymlioAPI/Dockerfile
           push: true
           tags: |
             fallenqp/gymlio-api-public:latest

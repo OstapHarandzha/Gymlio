@@ -45,8 +45,8 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
-          context: .
-          file: ./GymlioAPI/Dockerfile
+          context: ./GymlioAPI
+          file: Dockerfile
           push: true
           tags: |
             fallenqp/gymlio-api-public:latest

@@ -57,6 +57,10 @@ jobs:
     needs: build-and-push-docker-image
     runs-on: ubuntu-latest
     
+    permissions:
+      id-token: write
+      contents: read
+    
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -72,5 +76,4 @@ jobs:
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'gymlio-app'
-          images: 'index.docker.io/fallenqp/gymlio-api-public:latest'
-      
+          images: 'index.docker.io/fallenqp/gymlio-api-public:${{ github.sha }}'

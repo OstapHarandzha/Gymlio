@@ -482,3 +482,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+GymlioAPI/GymlioAPI/appsettings.Stage.json
+GymlioAPI/GymlioAPI/appsettings.Development.json

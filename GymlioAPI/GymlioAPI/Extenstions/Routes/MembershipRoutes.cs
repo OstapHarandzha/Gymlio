@@ -21,7 +21,7 @@ public static class MembershipRoutes
                     [FromQuery] int pageNumber = 1, 
                     [FromQuery] int pageSize = 10) => await membershipService.GetMembershipsAsync(pageNumber, pageSize, ct));
         
-        app.MapGet(MembershipRoute, 
+        app.MapGet(MembershipRoute + "test", 
             async ([FromServices] IMembershipService membershipService, 
                 CancellationToken ct,
                 [FromQuery] int pageNumber = 1, 

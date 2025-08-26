@@ -20,6 +20,12 @@ public static class MembershipRoutes
                     CancellationToken ct,
                     [FromQuery] int pageNumber = 1, 
                     [FromQuery] int pageSize = 10) => await membershipService.GetMembershipsAsync(pageNumber, pageSize, ct));
+        
+        app.MapGet(MembershipRoute + "test", 
+            async ([FromServices] IMembershipService membershipService, 
+                CancellationToken ct,
+                [FromQuery] int pageNumber = 1, 
+                [FromQuery] int pageSize = 5) => await membershipService.GetMembershipsAsync(pageNumber, pageSize, ct));
 
         app.MapGet(MembershipRoute + "/{id}",
             async ([FromServices] IMembershipService membershipService,

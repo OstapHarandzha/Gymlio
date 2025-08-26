@@ -3,7 +3,6 @@ name: CI/CD Pipeline for Gymlio App
 on:
   pull_request:
     branches: [ "main" ]
-  workflow_dispatch:
 
 jobs:
 

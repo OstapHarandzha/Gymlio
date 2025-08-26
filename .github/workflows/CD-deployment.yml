@@ -29,5 +29,5 @@ jobs:
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'gymlio-app'
-          images: 'index.docker.io/fallenqp/gymlio-api-public:${{ github.sha }}'
+          images: 'index.docker.io/fallenqp/gymlio-api-public:latest'
           

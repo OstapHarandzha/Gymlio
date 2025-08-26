@@ -49,3 +49,4 @@ jobs:
           tags: |
             fallenqp/gymlio-api-public:latest
             fallenqp/gymlio-api-public:${{ github.sha }}
+            

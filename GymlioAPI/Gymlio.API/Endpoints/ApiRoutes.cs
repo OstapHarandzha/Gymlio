@@ -1,0 +1,9 @@
+namespace Gymlio.API.Endpoints;
+
+public static class ApiRoutes
+{
+    public static void MapApiRoutes(this WebApplication app)
+    {
+        app.MapGet("/", () => "Hello World!").RequireAuthorization();
+    }
+}

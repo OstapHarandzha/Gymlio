@@ -23,7 +23,7 @@ jobs:
       
       # Execute all unit tests in the solution
       - name: Execute unit tests
-        run: dotnet test GymlioAPI/GymlioAPI.Tests/GymlioAPI.Tests.csproj
+        run: dotnet test GymlioAPI/Gymlio.Tests/Gymlio.Tests.csproj
 
   build-and-push-docker-image:
 
@@ -49,4 +49,6 @@ jobs:
           tags: |
             fallenqp/gymlio-api-public:latest
             fallenqp/gymlio-api-public:${{ github.sha }}
+            
+            
             
